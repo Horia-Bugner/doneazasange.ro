@@ -6,7 +6,7 @@ This folder is the canonical Codex project for the FDBS website. Make site chang
 
 - Preserve user-approved Romanian copy, medical eligibility criteria, terminology, and supplied assets.
 - Do not independently re-verify or change medical criteria unless the user explicitly asks.
-- Romanian is the published language. Preserve the RO/HU/EN structure, but do not invent unapproved translations.
+- Romanian, Hungarian and English are supported. Preserve approved Romanian copy; maintain faithful translations in the corresponding dictionaries.
 - Keep donation-centre schedules and contact details editable.
 - Maintain responsive navigation and footer, accessibility, SEO metadata, consent-gated analytics hooks, and compatibility with direct `file://` opening.
 
@@ -50,7 +50,7 @@ This folder is the canonical Codex project for the FDBS website. Make site chang
 
 - Run `node generate-seo.cjs` after source edits to keep JSON-LD, `centre.json`, and `sitemap.xml` aligned. Commit `.seo-state.json` to preserve accurate sitemap change dates, but do not deploy it or the generator.
 - Keep centre directory metadata based on the same approved source and rendered schedule information. Do not treat metadata generation as medical or schedule verification.
-- Publish only actual Romanian pages until the user approves English/Hungarian translations; add hreflang only for live translated counterparts.
+- Publish translated counterparts with reciprocal RO/HU/EN hreflang; do not advertise missing translations.
 
 ## Hungarian version
 - The user authorized Hungarian translation and publishing on 2026-09-15. Maintain RO and HU pages together.
@@ -62,3 +62,10 @@ This folder is the canonical Codex project for the FDBS website. Make site chang
 - Never use `_1MO5255` (hand holding a red heart during blood donation) as a Hungarian homepage hero. The language-specific exclusion in `applyDailyHomeHero` must survive image-pool regeneration.
 
 - Hungarian locality names are maintained in `i18n/hu-places.json` and applied by `locale.js`. Preserve Romanian route slugs and centre identifiers; search must accept both languages.
+
+## English version
+- The user requested the English version in September 2026. Maintain the 64 English routes under `en/` alongside Romanian and Hungarian.
+- Translation source: `i18n/en.json`; generated browser dictionary: `i18n/en.js`; shared runtime: `locale.js`.
+- Run `node generate-en.cjs` with Playwright available, then `node generate-seo.cjs` before publishing. Run `node verify-en.cjs` for route and interaction checks.
+- Preserve official centre names, street addresses, medical values and original documents. English download labels identify Romanian source documents.
+- Publish `en/`, `i18n/en.js`, the shared runtime and generated metadata. Do not publish source JSON, generators, tests or `.seo-state.json`.

@@ -38,7 +38,7 @@ function centreNode(c){
  if(c.phoneNumbers.length)node.telephone=c.phoneNumbers;
  if(c.email)node.email=c.email;
  const description=[c.hours?`${c.days}, ${c.hours}`:'Programul urmează să fie completat.',...c.notes,'Toate centrele din țară sunt închise în zilele de sărbătoare națională.'];
- const hu=c.url.includes('/hu/'),dictionary=hu?JSON.parse(read('i18n/hu.json')):{};node.description=description.map(s=>dictionary[s]||s.replace(hu?/Luni–Vineri/g:/$^/g,'Hétfő–péntek')).join(' ');
+ const hu=c.url.includes('/hu/'),en=c.url.includes('/en/'),dictionary=hu||en?JSON.parse(read('i18n/'+(hu?'hu':'en')+'.json')):{};node.description=description.map(s=>dictionary[s]||s.replace(hu||en?/Luni–Vineri/g:/$^/g,hu?'Hétfő–péntek':'Monday–Friday')).join(' ');
  const times=c.hours?.match(/^(\d{2}:\d{2})[–-](\d{2}:\d{2})$/);
  if(times && c.days==='Luni–Vineri')node.openingHoursSpecification={'@type':'OpeningHoursSpecification',dayOfWeek:days,opens:times[1],closes:times[2]};
  if(c.url.includes('/hu/')){node.name=huPlace(node.name);node.address.addressLocality=huPlace(node.address.addressLocality);node.address.addressRegion=JSON.parse(read('i18n/hu-counties.json'))[c.county]||huPlace(c.county);node.description=huPlace(node.description)}return node;
@@ -54,27 +54,27 @@ const files=pageFiles().sort();const pages=files.map(file=>{const html=read(file
 assert.equal(new Set(pages.map(p=>p.url)).size,pages.length);
 const urls=new Set(pages.map(p=>p.url));entries.forEach(c=>assert(urls.has(c.url),`Missing route ${c.url}`));
 const org={'@type':'Organization','@id':origin+'/#organization',name:'Fundația Donatorilor Benevoli de Sânge',alternateName:'FDBS',url:origin+'/',logo:origin+'/assets/logo-fdbs-oficial.jpg'};
-const website={'@type':'WebSite','@id':origin+'/#website',url:origin+'/',name:'FDBS — Donează sânge',inLanguage:['ro','hu'],publisher:{'@id':org['@id']}};
+const website={'@type':'WebSite','@id':origin+'/#website',url:origin+'/',name:'FDBS — Donează sânge',inLanguage:['ro','hu','en'],publisher:{'@id':org['@id']}};
 const stateFile='.seo-state.json',previous=fs.existsSync(path.join(root,stateFile))?JSON.parse(read(stateFile)):{};
 const state={};const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Bucharest',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 for(const p of pages){
- const page={'@type':p.url===origin+'/centre/'?'CollectionPage':'WebPage','@id':p.url+'#webpage',url:p.url,name:p.title,description:p.description,inLanguage:p.url.includes('/hu/')?'hu':'ro',isPartOf:{'@id':website['@id']},publisher:{'@id':org['@id']}};
+ const page={'@type':/^\/(?:hu\/|en\/)?centre\/$/.test(new URL(p.url).pathname)?'CollectionPage':'WebPage','@id':p.url+'#webpage',url:p.url,name:p.title,description:p.description,inLanguage:p.url.includes('/hu/')?'hu':p.url.includes('/en/')?'en':'ro',isPartOf:{'@id':website['@id']},publisher:{'@id':org['@id']}};
  const graph=[org,website,page];
- const isHu=p.url.includes('/hu/');const cityEntries=entries.filter(c=>c.url===p.url.replace(origin+'/hu/',origin+'/')).map(c=>isHu?{...c,url:c.url.replace(origin+'/',origin+'/hu/')}:c);
+ const isHu=p.url.includes('/hu/'),isEn=p.url.includes('/en/'),prefix=isHu?'/hu':isEn?'/en':'';const cityEntries=entries.filter(c=>c.url===p.url.replace(origin+prefix+'/',origin+'/')).map(c=>prefix?{...c,url:c.url.replace(origin+'/',origin+prefix+'/')}:c);
  if(cityEntries.length){
-  const breadcrumbs={'@type':'BreadcrumbList','@id':p.url+'#breadcrumb',itemListElement:[{'@type':'ListItem',position:1,name:isHu?'Hol adhatok vért?':'Unde pot dona?',item:origin+(isHu?'/hu':'')+'/centre/'},{'@type':'ListItem',position:2,name:isHu?huPlace(cityEntries[0].city):cityEntries[0].city,item:p.url}]};
+  const breadcrumbs={'@type':'BreadcrumbList','@id':p.url+'#breadcrumb',itemListElement:[{'@type':'ListItem',position:1,name:isHu?'Hol adhatok vért?':isEn?'Where can I donate?':'Unde pot dona?',item:origin+prefix+'/centre/'},{'@type':'ListItem',position:2,name:isHu?huPlace(cityEntries[0].city):cityEntries[0].city,item:p.url}]};
   page.breadcrumb={'@id':breadcrumbs['@id']};page.mainEntity=cityEntries.map(c=>({'@id':c.url+'#'+c.id}));graph.push(breadcrumbs,...cityEntries.map(centreNode));
  }
- if(p.url===origin+'/centre/'||p.url===origin+'/hu/centre/'){
-  const list={'@type':'ItemList','@id':p.url+'#directory',numberOfItems:entries.length,itemListElement:entries.map((c,i)=>({'@type':'ListItem',position:i+1,name:isHu?huPlace(c.name):c.name,url:isHu?c.url.replace(origin+'/',origin+'/hu/'):c.url}))};graph.push(list);page.mainEntity={'@id':list['@id']};
+ if(p.url===origin+prefix+'/centre/'){
+  const list={'@type':'ItemList','@id':p.url+'#directory',numberOfItems:entries.length,itemListElement:entries.map((c,i)=>({'@type':'ListItem',position:i+1,name:isHu?huPlace(c.name):c.name,url:prefix?c.url.replace(origin+'/',origin+prefix+'/'):c.url}))};graph.push(list);page.mainEntity={'@id':list['@id']};
  }
  let html=p.html.replace(/\s*<script id="fdbs-structured-data" type="application\/ld\+json">[\s\S]*?<\/script>/g,'').replace(/\s*<link rel="alternate" type="application\/json"[^>]*>/g,'');
  const block='\n  <script id="fdbs-structured-data" type="application/ld+json">'+json({'@context':'https://schema.org','@graph':graph})+'</script>\n  <link rel="alternate" type="application/json" title="Directorul centrelor de donare" href="https://doneazasange.ro/centre.json" />';
- const roUrl=p.url.replace(origin+'/hu/',origin+'/');const huUrl=roUrl.replace(origin+'/',origin+'/hu/');
- const alternatives=urls.has(huUrl)?'\n<link rel="alternate" hreflang="ro" href="'+roUrl+'" /><link rel="alternate" hreflang="hu" href="'+huUrl+'" /><link rel="alternate" hreflang="x-default" href="'+roUrl+'" />':'';
+ const roUrl=p.url.replace(origin+'/hu/',origin+'/').replace(origin+'/en/',origin+'/');
+ const alternatives=['ro','hu','en','x-default'].map(lang=>{const url=['ro','x-default'].includes(lang)?roUrl:roUrl.replace(origin+'/',origin+'/'+lang+'/');return urls.has(url)?'\n<link rel="alternate" hreflang="'+lang+'" href="'+url+'" />':''}).join('');
  html=html.replace(/\s*<link[^>]*hreflang=[^>]*>/g,'');
  html=html.replace('</head>',block+alternatives+'\n</head>');
- const digest=crypto.createHash('sha256').update(html).update(app).update(read('data.js')).update(read('faq-data.js')).update(read('styles.css')).update(fs.existsSync(path.join(root,'i18n/hu.json'))?read('i18n/hu.json'):'').digest('hex');
+ const digest=crypto.createHash('sha256').update(html).update(app).update(read('data.js')).update(read('faq-data.js')).update(read('styles.css')).update(fs.existsSync(path.join(root,'i18n/hu.json'))?read('i18n/hu.json'):'').update(fs.existsSync(path.join(root,'i18n/en.json'))?read('i18n/en.json'):'').update(read('locale.js')).digest('hex');
  state[p.url]={digest,lastmod:previous[p.url]?.digest===digest?previous[p.url].lastmod:today};
  write(p.file,html);
 }

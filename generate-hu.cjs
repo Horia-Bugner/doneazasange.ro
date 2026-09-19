@@ -1,10 +1,10 @@
 // Run with Playwright available in NODE_PATH, then run generate-seo.cjs.
 const fs=require('node:fs'),path=require('node:path');
 const {chromium}=require('playwright');
-const root=__dirname,version='20260915-hu1';
+const root=__dirname,version='20260919-en1';
 const dict=JSON.parse(fs.readFileSync(path.join(root,'i18n/hu.json'),'utf8'));
 fs.writeFileSync(path.join(root,'i18n/hu.js'),'window.FDBS_HU='+JSON.stringify(dict)+';\n');
-function files(dir=''){return fs.readdirSync(path.join(root,dir),{withFileTypes:true}).flatMap(e=>{const rel=path.posix.join(dir,e.name);return e.isDirectory()?['hu','assets','wp-content','node_modules','i18n'].includes(e.name)||e.name.startsWith('.')?[]:files(rel):e.name==='index.html'?[rel]:[]})}
+function files(dir=''){return fs.readdirSync(path.join(root,dir),{withFileTypes:true}).flatMap(e=>{const rel=path.posix.join(dir,e.name);return e.isDirectory()?['hu','en','assets','wp-content','node_modules','i18n'].includes(e.name)||e.name.startsWith('.')?[]:files(rel):e.name==='index.html'?[rel]:[]})}
 const places=JSON.parse(fs.readFileSync(path.join(root,'i18n/hu-places.json'),'utf8'));const localePath=path.join(root,'locale.js');fs.writeFileSync(localePath,fs.readFileSync(localePath,'utf8').replace(/window.FDBS_HU_PLACES=\{[^\n]+\};/,()=> 'window.FDBS_HU_PLACES='+JSON.stringify(places)+';'));
 const pages=files();
 for(const file of pages){

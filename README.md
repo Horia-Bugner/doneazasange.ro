@@ -2,7 +2,7 @@
 
 Responsive, dependency-free website prototype for FDBS. Open `index.html` directly or serve this folder with any static web server.
 
-The Romanian approved copy is implemented in the interface. HU/EN routing/content fields are represented in `cms-schema.json`; publication remains Romanian-first until approved translations are supplied.
+The Romanian approved copy is implemented in the interface. HU/EN routing/content fields are represented in `cms-schema.json`; Romanian, Hungarian and English are published together.
 
 ## Content architecture
 
@@ -36,4 +36,11 @@ Run `node generate-seo.cjs` after editing published pages, `data.js`, `app.js`, 
 
 `centre.json` contains 48 current public centre records with source page URLs, original schedules, contacts, notes and the schedule date displayed by the site when available. Its generation date is not a claim that a centre was contacted or verified. Incomplete hours are retained as text and omitted from structured opening-hour specifications. Centres are independent directory entries, not departments of FDBS.
 
-Published language is Romanian. Add English and Hungarian URL variants and reciprocal hreflang only after their reviewed translations are published. Do not advertise untranslated pages as language alternatives.
+Published languages are Romanian, Hungarian and English. Maintain translated URL variants and reciprocal hreflang together.
+
+## English version
+- The user requested the English version in September 2026. Maintain the 64 English routes under `en/` alongside Romanian and Hungarian.
+- Translation source: `i18n/en.json`; generated browser dictionary: `i18n/en.js`; shared runtime: `locale.js`.
+- Run `node generate-en.cjs` with Playwright available, then `node generate-seo.cjs` before publishing. Run `node verify-en.cjs` for route and interaction checks.
+- Preserve official centre names, street addresses, medical values and original documents. English download labels identify Romanian source documents.
+- Publish `en/`, `i18n/en.js`, the shared runtime and generated metadata. Do not publish source JSON, generators, tests or `.seo-state.json`.

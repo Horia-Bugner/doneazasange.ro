@@ -807,8 +807,8 @@
       "phoneNumbers": [],
       "email": null,
       "notes": [],
-      "scheduleDate": "2026-08-18",
-      "scheduleDateLabel": "Program verificat la 18 august 2026"
+      "scheduleDate": "2026-12-17",
+      "scheduleDateLabel": "Program verificat la 17 decembrie 2026"
     },
     {
       "id": "cts-mapn-spitalul-militar",
@@ -824,8 +824,8 @@
       "phoneNumbers": [],
       "email": null,
       "notes": [],
-      "scheduleDate": "2026-08-18",
-      "scheduleDateLabel": "Program verificat la 18 august 2026"
+      "scheduleDate": "2026-12-17",
+      "scheduleDateLabel": "Program verificat la 17 decembrie 2026"
     },
     {
       "id": "spitalul-universitar",
@@ -841,8 +841,8 @@
       "phoneNumbers": [],
       "email": null,
       "notes": [],
-      "scheduleDate": "2026-08-18",
-      "scheduleDateLabel": "Program verificat la 18 august 2026"
+      "scheduleDate": "2026-12-17",
+      "scheduleDateLabel": "Program verificat la 17 decembrie 2026"
     },
     {
       "id": "spitalul-clinic-prof-dr-d-gerota",
@@ -858,8 +858,8 @@
       "phoneNumbers": [],
       "email": null,
       "notes": [],
-      "scheduleDate": "2026-08-18",
-      "scheduleDateLabel": "Program verificat la 18 august 2026"
+      "scheduleDate": "2026-12-17",
+      "scheduleDateLabel": "Program verificat la 17 decembrie 2026"
     },
     {
       "id": "spitalul-clinic-de-urgenta-floreasca",
@@ -875,8 +875,8 @@
       "phoneNumbers": [],
       "email": null,
       "notes": [],
-      "scheduleDate": "2026-09-09",
-      "scheduleDateLabel": "Program verificat la 9 septembrie 2026"
+      "scheduleDate": "2026-12-17",
+      "scheduleDateLabel": "Program verificat la 17 decembrie 2026"
     }
   ]
 }

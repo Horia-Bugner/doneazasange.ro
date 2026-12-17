@@ -338,7 +338,8 @@
       ],
       "email": null,
       "notes": [
-        "Donatorii noi sunt invitați la centru înainte de ora 11. Donatorii de peste 50 de ani trebuie să aducă o adeverință de la medicul cardiolog."
+        "Donatorii noi sunt invitați la centru înainte de ora 11. Donatorii de peste 50 de ani trebuie să aducă o adeverință de la medicul cardiolog.",
+        "Donatoarele trebuie să aibă masa corporală între 55 și 100 de kg, iar donatorii între 60 și 110 kg."
       ],
       "scheduleDate": "2026-09-07",
       "scheduleDateLabel": "Program verificat la 7 septembrie 2026"
@@ -750,7 +751,11 @@
       "hours": "07:30–11:00",
       "phoneNumbers": [],
       "email": null,
-      "notes": [],
+      "notes": [
+        "Donatorii trebuie să prezinte anual o adeverință de la medicul de familie privind starea de sănătate.",
+        "Perioada minimă între 2 donări de sânge este de 73 de zile pentru bărbați și 92 de zile pentru femei.",
+        "Program verificat la 17 decembrie 2026."
+      ],
       "scheduleDate": "2026-08-18",
       "scheduleDateLabel": "Program verificat la 18 august 2026"
     },

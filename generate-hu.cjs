@@ -1,7 +1,7 @@
 // Run with Playwright available in NODE_PATH, then run generate-seo.cjs.
 const fs=require('node:fs'),path=require('node:path');
 const {chromium}=require('playwright');
-const root=__dirname,version='20260919-en1';
+const root=__dirname,version='20261023-donation-sex1';
 const dict=JSON.parse(fs.readFileSync(path.join(root,'i18n/hu.json'),'utf8'));
 fs.writeFileSync(path.join(root,'i18n/hu.js'),'window.FDBS_HU='+JSON.stringify(dict)+';\n');
 function files(dir=''){return fs.readdirSync(path.join(root,dir),{withFileTypes:true}).flatMap(e=>{const rel=path.posix.join(dir,e.name);return e.isDirectory()?['hu','en','assets','wp-content','node_modules','i18n'].includes(e.name)||e.name.startsWith('.')?[]:files(rel):e.name==='index.html'?[rel]:[]})}
@@ -27,7 +27,7 @@ for(const file of pages){
  for(const file of pages){
   const dest=path.join(root,'hu',file);console.log(file);await page.goto('file:///'+dest.replace(/\\/g,'/'),{waitUntil:'domcontentloaded'});await page.waitForSelector('main h1,main h2',{state:'attached',timeout:5000});
   const data=await page.evaluate(()=>{fdbsTranslateDOM(document.body);document.querySelectorAll('a[href]').forEach(a=>{const raw=a.getAttribute('href');if(raw.includes('index.html#/')){const route=raw.split('index.html#')[1];a.setAttribute('href','/hu'+publicRoutePath(route.split('?')[0])+(route.includes('?')?'?'+route.split('?')[1]:''))}else if(raw.startsWith('/')&&!raw.startsWith('/hu/')&&(Object.values(publicRoutes).includes(raw)||/^\/centre\/[^/]+\/$/.test(raw)))a.setAttribute('href','/hu'+raw)});return {title:document.querySelector('main h1,main h2').textContent.replace(/\s+/g,' ').trim()+' — FDBS',description:document.querySelector('main .page-hero p,main .hero p')?.textContent.trim()||document.querySelector('main h1,main h2').textContent,main:document.querySelector('main').innerHTML,header:document.querySelector('.site-header').outerHTML,footer:document.querySelector('.site-footer').outerHTML,cta:document.querySelector('#footer-cta').outerHTML,cookie:document.querySelector('.cookie-banner').outerHTML}});
-  if(file==='index.html')data.title='FDBS — Adj vért';if(file==='despre-noi/index.html')data.title='Rólunk — FDBS';let html=fs.readFileSync(dest,'utf8');
+  if(file==='index.html')data.title='FDBS — Adj vért';if(file==='despre-noi/index.html')data.title='Rólunk — FDBS';if(file==='index.html')data.description='Teljes körű információk a véradásról';let html=fs.readFileSync(dest,'utf8');
   html=html.replace(/<title>[\s\S]*?<\/title>/,'<title>'+escape(data.title)+'</title>').replace(/(<meta name="description" content=")[^"]*("\s*\/>)/,(_,a,b)=>a+escape(data.description)+b);
   html=html.replace(/(<main[^>]*>)[\s\S]*?(<\/main>)/,(_,a,b)=>a+data.main+b);
   html=html.replace(/(<meta property="og:title" content=")[^"]*("\s*\/>)/,(_,a,b)=>a+escape(data.title)+b).replace(/(<meta property="og:description" content=")[^"]*("\s*\/>)/,(_,a,b)=>a+escape(data.description)+b);

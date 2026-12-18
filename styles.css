@@ -186,3 +186,5 @@ html[lang="hu"] .site-header nav{gap:.8rem;font-size:13px}html[lang="hu"] .page-
 .map-preview .map-mini{background-color:#DCE5DF}
 
 .donation-date-control{display:flex;position:relative;align-items:center}.next-donation .donation-date-control input[data-donation-date]{padding-right:44px}.donation-date-control button{position:absolute;right:4px;border:0;background:transparent;color:#24191c;width:36px;height:36px;font-size:22px;cursor:pointer}.donation-date-control button:focus-visible{outline:2px solid #a71d36;outline-offset:1px}.next-donation input[data-donation-picker]{position:absolute;right:0;bottom:0;width:1px;height:1px;padding:0;border:0;opacity:0;pointer-events:none}
+
+.wall-street-article-card{background-image:linear-gradient(0deg,rgba(17,12,13,.95) 0%,rgba(17,12,13,.62) 52%,rgba(17,12,13,.12) 100%),url('assets/scales-flat-lei.png');background-size:cover;background-position:center}.wall-street-article-card p,.wall-street-article-card .text-link{color:#fff}

@@ -190,3 +190,7 @@ html[lang="hu"] .site-header nav{gap:.8rem;font-size:13px}html[lang="hu"] .page-
 .project-card.wall-street-article-card:nth-child(2){background-image:linear-gradient(0deg,rgba(17,12,13,.95) 0%,rgba(17,12,13,.62) 52%,rgba(17,12,13,.12) 100%),url('assets/scales-flat-lei.png');background-size:cover;background-position:center}.wall-street-article-card p,.wall-street-article-card .text-link{color:#fff}
 
 .project-card.donor-rights-article-card{background-image:linear-gradient(0deg,rgba(17,12,13,.94) 0%,rgba(17,12,13,.6) 52%,rgba(17,12,13,.12) 100%),url('assets/optimized/1MO5109.webp');background-size:cover;background-position:center}.donor-rights-article-card p,.donor-rights-article-card .text-link{color:#fff}
+
+.holiday-schedule{display:inline-block;margin-top:8px;padding:7px 12px;background:var(--red);color:#fff;font-weight:600}
+
+.centre-note{display:block;margin-bottom:8px}

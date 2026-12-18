@@ -603,15 +603,16 @@
       "latitude": 45.651391,
       "longitude": 25.599072,
       "days": "Luni–Vineri",
-      "hours": "07:00–12:00",
+      "hours": "Luni–Joi 07:00–12:00 · Vineri 07:00–11:30",
       "phoneNumbers": [],
       "email": null,
       "notes": [
-        "Centrul primește aproximativ 90 de donatori pe zi, programați, dar și neprogramați, dacă au donat în ultimele 12 luni.",
-        "Este impus un minimum de 74 de zile între donări pentru bărbați și 92 de zile pentru femei."
+        "Donatorii care au împlinit 50 de ani trebuie să aducă o adeverință de la medicul de familie în care să apară și antecedentele personale patologice, precum și eventualele tratamente.",
+        "Persoanele aflate la prima donare trebuie să nu fi împlinit 55 de ani.",
+        "Program de sărbători: 24 și 31 decembrie: 07:00–10:30."
       ],
-      "scheduleDate": "2026-08-18",
-      "scheduleDateLabel": "Program verificat la 18 august 2026"
+      "scheduleDate": "2026-12-18",
+      "scheduleDateLabel": "Program verificat la 18 decembrie 2026"
     },
     {
       "id": "cts-braila",

@@ -18,7 +18,7 @@ const app = read('app.js');
 const verification = app.slice(app.indexOf('function addCityScheduleVerification('),app.indexOf('\ncityCentrePage=addCityScheduleVerification;'));
 assert(verification.startsWith('function addCityScheduleVerification('));
 function displayedMetadata(c) {
- const box={D:{centres:[c]},citySlug:slug,centreHoursLabel:x=>x.hours?`${['CTS Vrancea','CRTS Galați'].includes(x.name)?'':`${x.days}, `}${x.hours}`:x.days};
+ const box={D:{centres:[c]},citySlug:slug,centreHoursLabel:x=>x.hours?`${['CTS Vrancea','CRTS Galați','CTS Brașov'].includes(x.name)?'':`${x.days}, `}${x.hours}`:x.days};
  box.cityCentrePageWithRedundantHeading=()=>`<div><dt>Program</dt><dd>${box.centreHoursLabel(c)}</dd></div>`;
  vm.createContext(box);vm.runInContext(verification,box);
  const html=box.addCityScheduleVerification(slug(c.city));
@@ -37,7 +37,7 @@ function centreNode(c){
  const node={'@type':['MedicalOrganization','Place'],'@id':c.url+'#'+c.id,name:c.name,url:c.url,address:{'@type':'PostalAddress',streetAddress:c.address,addressLocality:c.city,addressRegion:c.county,addressCountry:'RO'},geo:{'@type':'GeoCoordinates',latitude:c.latitude,longitude:c.longitude}};
  if(c.phoneNumbers.length)node.telephone=c.phoneNumbers;
  if(c.email)node.email=c.email;
- const description=[c.hours?`${c.days}, ${c.hours}`:'Programul urmează să fie completat.',...c.notes,'Toate centrele din țară sunt închise în zilele de sărbătoare națională.'];
+ const description=[c.hours?(c.name==='CTS Brașov'?c.hours:`${c.days}, ${c.hours}`):'Programul urmează să fie completat.',...c.notes,'Toate centrele din țară sunt închise în zilele de sărbătoare națională.'];
  const hu=c.url.includes('/hu/'),en=c.url.includes('/en/'),dictionary=hu||en?JSON.parse(read('i18n/'+(hu?'hu':'en')+'.json')):{};node.description=description.map(s=>dictionary[s]||s.replace(hu||en?/Luni–Vineri/g:/$^/g,hu?'Hétfő–péntek':'Monday–Friday')).join(' ');
  const times=c.hours?.match(/^(\d{2}:\d{2})[–-](\d{2}:\d{2})$/);
  if(times && c.days==='Luni–Vineri')node.openingHoursSpecification={'@type':'OpeningHoursSpecification',dayOfWeek:days,opens:times[1],closes:times[2]};

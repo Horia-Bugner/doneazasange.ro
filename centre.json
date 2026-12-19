@@ -588,12 +588,12 @@
       "latitude": 45.146428,
       "longitude": 26.849871,
       "days": "Luni–Vineri",
-      "hours": null,
+      "hours": "07:30–13:30",
       "phoneNumbers": [],
       "email": null,
       "notes": [],
-      "scheduleDate": null,
-      "scheduleDateLabel": null
+      "scheduleDate": "2026-12-18",
+      "scheduleDateLabel": "Program verificat la 18 decembrie 2026"
     },
     {
       "id": "cts-brasov",
@@ -643,12 +643,12 @@
       "latitude": 47.741933,
       "longitude": 26.661595,
       "days": "Luni–Vineri",
-      "hours": null,
+      "hours": "07:30–13:00",
       "phoneNumbers": [],
       "email": null,
       "notes": [],
-      "scheduleDate": null,
-      "scheduleDateLabel": null
+      "scheduleDate": "2026-12-18",
+      "scheduleDateLabel": "Program verificat la 18 decembrie 2026"
     },
     {
       "id": "cts-bistrita",

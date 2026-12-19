@@ -836,8 +836,6 @@
   "Doar cu programare": "Csak előzetes időpontfoglalással",
   "Centrul nu primește donatori fără programare.": "A központ nem fogad időpont nélkül érkező véradókat.",
   "Sau programează-te": "Vagy foglalj időpontot",
-  "Programează-te pe Donorium": "Foglalj időpontot a Donoriumon",
-  "Programează-te pe Bloodochallenge": "Foglalj időpontot a Bloodochallenge-en",
   "Sună pentru programare": "Hívd fel időpontfoglaláshoz",
   "Sună": "Hívás",
   "Programări telefonice:": "Telefonos időpontfoglalás:",
@@ -858,5 +856,9 @@
   "Perioada minimă între 2 donări de sânge este de 73 de zile pentru bărbați și 92 de zile pentru femei.": "Két véradás között a férfiaknak legalább 73, a nőknek legalább 92 napnak kell eltelnie.",
   "Perioada minimă între două donări de sânge este de 3 luni, iar donatorii cu vârsta peste 50 de ani trebuie să aducă o adeverință de la medicul de familie.": "Két véradás között legalább 3 hónapnak kell eltelnie, az 50 év feletti véradóknak pedig háziorvosi igazolást kell hozniuk.",
   "Persoanele de peste 50 de ani aflate la prima donare trebuie să aducă o adeverință de la medicul de familie care să ateste că nu suferă de o afecțiune cronică.": "Az 50 év feletti első véradóknak háziorvosi igazolást kell hozniuk arról, hogy nincs krónikus betegségük.",
-  "Se donează cu programare în aplicații, fără programare sau cu programare telefonică la numărul 0774665815, între 12:30 și 14:30.": "Időpontot alkalmazásban vagy telefonon lehet foglalni, de időpont nélkül is lehet vért adni. Telefonos foglalás: 0774665815, 12:30 és 14:30 között."
+  "Se donează cu programare în aplicații, fără programare sau cu programare telefonică la numărul 0774665815, între 12:30 și 14:30.": "Időpontot alkalmazásban vagy telefonon lehet foglalni, de időpont nélkül is lehet vért adni. Telefonos foglalás: 0774665815, 12:30 és 14:30 között.",
+  "Programează-te prin Donorium": "Foglalj időpontot a Donoriumon",
+  "Programează-te prin Bloodochallenge": "Foglalj időpontot a Bloodochallenge-en",
+  "Vezi punctele →": "Véradóhelyek megtekintése →",
+  "în timpul programului punctului de colectă.": "a véradóhely nyitvatartási idejében."
 }

@@ -1,7 +1,7 @@
 // Generate fully rendered English counterparts; then run generate-seo.cjs.
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http');
 const {chromium}=require('playwright');
-const root=__dirname,version='20261219-centre-booking3';
+const root=__dirname,version='20261219-centre-booking4';
 const dict=JSON.parse(fs.readFileSync(path.join(root,'i18n/en.json'),'utf8'));
 fs.writeFileSync(path.join(root,'i18n/en.js'),'window.FDBS_EN='+JSON.stringify(dict)+';\n');
 function files(dir=''){return fs.readdirSync(path.join(root,dir),{withFileTypes:true}).flatMap(e=>{const rel=path.posix.join(dir,e.name);return e.isDirectory()?['hu','en','assets','wp-content','node_modules','i18n'].includes(e.name)||e.name.startsWith('.')?[]:files(rel):e.name==='index.html'?[rel]:[]})}

@@ -91,9 +91,57 @@ const FDBS_CENTRE_NOTES = {
    walkIn: true = primește donatori fără programare, false = doar cu programare.
    donorium / bloodochallenge: linkul de programare pentru centru.
    phone: { number, extension, hours } pentru programări telefonice. */
+const DONORIUM = 'https://donorium.ro/';
+const BLOODOCHALLENGE = 'https://bloodochallenge.com/';
 const FDBS_CENTRE_BOOKING = {
-  'CRTS Constanța': { walkIn: true, phone: { number: '0774.665.815', hours: 'Luni–Vineri, 12:30–14:30' } },
-  'Spitalul Clinic „Prof. Dr. D. Gerota”': { phone: { number: '021.303.7080', extension: '28180' } }
+  'CRTS Cluj': { walkIn: true, donorium: DONORIUM, bloodochallenge: BLOODOCHALLENGE },
+  'CRTS Constanța': { walkIn: true, donorium: DONORIUM, phone: { number: '0774.665.815', hours: 'Luni–Vineri, 12:30–14:30' } },
+  'CRTS Dolj': { walkIn: true, donorium: DONORIUM },
+  'CRTS Galați': { walkIn: true, donorium: DONORIUM, bloodochallenge: BLOODOCHALLENGE },
+  'CRTS Timișoara': { walkIn: true, donorium: DONORIUM, bloodochallenge: BLOODOCHALLENGE },
+  'CTS Alba': { walkIn: true, bloodochallenge: BLOODOCHALLENGE },
+  'CTS Arad': { walkIn: true, donorium: DONORIUM, bloodochallenge: BLOODOCHALLENGE },
+  'CTS Argeș': { walkIn: false, donorium: DONORIUM, bloodochallenge: BLOODOCHALLENGE },
+  'CTS Bacău': { walkIn: true, donorium: DONORIUM, bloodochallenge: BLOODOCHALLENGE },
+  'CTS Bihor': { walkIn: true, bloodochallenge: BLOODOCHALLENGE },
+  'CTS Bistrița': { walkIn: true, bloodochallenge: BLOODOCHALLENGE },
+  'CTS Botoșani': { walkIn: true, donorium: DONORIUM, bloodochallenge: BLOODOCHALLENGE },
+  'CTS Brașov': { walkIn: true, donorium: DONORIUM, bloodochallenge: BLOODOCHALLENGE },
+  'CTS Brăila': { walkIn: true },
+  'CTS București': { walkIn: true, donorium: DONORIUM, bloodochallenge: BLOODOCHALLENGE },
+  'CTS Buzău': { walkIn: true, bloodochallenge: BLOODOCHALLENGE },
+  'CTS Caraș-Severin': { walkIn: true, donorium: DONORIUM, bloodochallenge: BLOODOCHALLENGE },
+  'CTS Covasna': { walkIn: true, bloodochallenge: BLOODOCHALLENGE },
+  'CTS Câmpulung': { walkIn: true, bloodochallenge: BLOODOCHALLENGE },
+  'CTS Călărași': { walkIn: true },
+  'CTS Deva': { walkIn: true, bloodochallenge: BLOODOCHALLENGE },
+  'CTS Dâmbovița': { walkIn: true, bloodochallenge: BLOODOCHALLENGE },
+  'CTS Giurgiu': { walkIn: true, donorium: DONORIUM, bloodochallenge: BLOODOCHALLENGE },
+  'CTS Gorj': { walkIn: true, donorium: DONORIUM, bloodochallenge: BLOODOCHALLENGE },
+  'CTS Harghita': { walkIn: true },
+  'CTS Hunedoara': { walkIn: true, donorium: DONORIUM, bloodochallenge: BLOODOCHALLENGE },
+  'CTS Ialomița': { walkIn: true },
+  'CTS Iași': { walkIn: true, bloodochallenge: BLOODOCHALLENGE },
+  'CTS MApN — Spitalul Militar': { walkIn: true, bloodochallenge: BLOODOCHALLENGE },
+  'CTS Maramureș': { walkIn: true, donorium: DONORIUM, bloodochallenge: BLOODOCHALLENGE },
+  'CTS Mehedinți': { walkIn: true, donorium: DONORIUM },
+  'CTS Mureș': { walkIn: true, donorium: DONORIUM },
+  'CTS Neamț': { walkIn: true, donorium: DONORIUM, bloodochallenge: BLOODOCHALLENGE },
+  'CTS Olt': { walkIn: true, donorium: DONORIUM, bloodochallenge: BLOODOCHALLENGE },
+  'CTS Petroșani': { walkIn: true, bloodochallenge: BLOODOCHALLENGE },
+  'CTS Prahova': { walkIn: true, bloodochallenge: BLOODOCHALLENGE },
+  'CTS Satu Mare': { walkIn: true, bloodochallenge: BLOODOCHALLENGE },
+  'CTS Sibiu': { walkIn: false, donorium: DONORIUM, bloodochallenge: BLOODOCHALLENGE },
+  'CTS Suceava': { walkIn: true, donorium: DONORIUM, bloodochallenge: BLOODOCHALLENGE },
+  'CTS Sălaj': { walkIn: true, bloodochallenge: BLOODOCHALLENGE },
+  'CTS Teleorman': { walkIn: true, donorium: DONORIUM, bloodochallenge: BLOODOCHALLENGE },
+  'CTS Tulcea': { walkIn: true, donorium: DONORIUM },
+  'CTS Vaslui': { walkIn: true, donorium: DONORIUM, bloodochallenge: BLOODOCHALLENGE },
+  'CTS Vrancea': { walkIn: true, donorium: DONORIUM },
+  'CTS Vâlcea': { walkIn: true, donorium: DONORIUM, bloodochallenge: BLOODOCHALLENGE },
+  'Spitalul Clinic de Urgență (Floreasca)': { walkIn: true },
+  'Spitalul Universitar': { walkIn: true },
+  'Spitalul Clinic „Prof. Dr. D. Gerota”': { walkIn: true, phone: { number: '021.303.7080', extension: '28180' } }
 };
 
 window.FDBS_DATA = {

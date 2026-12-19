@@ -70,6 +70,9 @@ const FDBS_CENTRE_NOTES = {
   'CTS Mureș': [
     '<span class="holiday-schedule">Program de sărbători: 24 și 31 decembrie: 07:30–11:00.</span>'
   ],
+  'CRTS Dolj': [
+    '<span class="holiday-schedule">Program de sărbători: 24 și 31 decembrie: 07:30–11:30.</span>'
+  ],
   'CTS Sibiu': [
     'Număr de contact: 0369.437.127<br>Centrul face și colecte mobile, pentru minimum 50 de donatori înscriși.'
   ],

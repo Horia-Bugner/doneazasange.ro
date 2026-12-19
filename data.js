@@ -87,6 +87,64 @@ const FDBS_CENTRE_NOTES = {
   ]
 };
 
+/* Cum se poate dona la fiecare centru. Completează doar ce este confirmat; câmpurile lipsă nu se afișează.
+   walkIn: true = primește donatori fără programare, false = doar cu programare.
+   donorium / bloodochallenge: DONORIUM / BLOODOCHALLENGE (sau un link anume pentru centru).
+   phone: { number, extension, hours } pentru programări telefonice. */
+/* Linkurile se aleg după sistemul de operare: Android → Google Play, iPhone/iPad → App Store, altfel site-ul aplicației. */
+const DONORIUM = { web: 'https://donorium.ro/#descarca', android: 'https://play.google.com/store/apps/details?id=ro.donorium.app', ios: 'https://apps.apple.com/ro/app/donorium/id1444729150' };
+const BLOODOCHALLENGE = { web: 'https://bloodochallenge.com/', android: 'https://play.google.com/store/apps/details?id=com.fourgirlsforchange.bloodochallenge', ios: 'https://apps.apple.com/ro/app/bloodochallenge/id1543200460' };
+const FDBS_CENTRE_BOOKING = {
+  'CRTS Cluj': { walkIn: true, donorium: DONORIUM, bloodochallenge: BLOODOCHALLENGE },
+  'CRTS Constanța': { walkIn: true, donorium: DONORIUM, phone: { number: '0774.665.815', hours: 'Luni–Vineri, 12:30–14:30' } },
+  'CRTS Dolj': { walkIn: true, donorium: DONORIUM },
+  'CRTS Galați': { walkIn: true, donorium: DONORIUM, bloodochallenge: BLOODOCHALLENGE },
+  'CRTS Timișoara': { walkIn: true, donorium: DONORIUM, bloodochallenge: BLOODOCHALLENGE },
+  'CTS Alba': { walkIn: true, bloodochallenge: BLOODOCHALLENGE },
+  'CTS Arad': { walkIn: true, donorium: DONORIUM, bloodochallenge: BLOODOCHALLENGE },
+  'CTS Argeș': { walkIn: false, donorium: DONORIUM, bloodochallenge: BLOODOCHALLENGE },
+  'CTS Bacău': { walkIn: true, donorium: DONORIUM, bloodochallenge: BLOODOCHALLENGE },
+  'CTS Bihor': { walkIn: true, bloodochallenge: BLOODOCHALLENGE },
+  'CTS Bistrița': { walkIn: true, bloodochallenge: BLOODOCHALLENGE },
+  'CTS Botoșani': { walkIn: true, donorium: DONORIUM, bloodochallenge: BLOODOCHALLENGE },
+  'CTS Brașov': { walkIn: true, donorium: DONORIUM, bloodochallenge: BLOODOCHALLENGE },
+  'CTS Brăila': { walkIn: true },
+  'CTS București': { walkIn: true, donorium: DONORIUM, bloodochallenge: BLOODOCHALLENGE },
+  'CTS Buzău': { walkIn: true, bloodochallenge: BLOODOCHALLENGE },
+  'CTS Caraș-Severin': { walkIn: true, donorium: DONORIUM, bloodochallenge: BLOODOCHALLENGE },
+  'CTS Covasna': { walkIn: true, bloodochallenge: BLOODOCHALLENGE },
+  'CTS Câmpulung': { walkIn: true, bloodochallenge: BLOODOCHALLENGE },
+  'CTS Călărași': { walkIn: true },
+  'CTS Deva': { walkIn: true, bloodochallenge: BLOODOCHALLENGE },
+  'CTS Dâmbovița': { walkIn: true, bloodochallenge: BLOODOCHALLENGE },
+  'CTS Giurgiu': { walkIn: true, donorium: DONORIUM, bloodochallenge: BLOODOCHALLENGE },
+  'CTS Gorj': { walkIn: true, donorium: DONORIUM, bloodochallenge: BLOODOCHALLENGE },
+  'CTS Harghita': { walkIn: true },
+  'CTS Hunedoara': { walkIn: true, donorium: DONORIUM, bloodochallenge: BLOODOCHALLENGE },
+  'CTS Ialomița': { walkIn: true },
+  'CTS Iași': { walkIn: true, bloodochallenge: BLOODOCHALLENGE },
+  'CTS MApN — Spitalul Militar': { walkIn: true, bloodochallenge: BLOODOCHALLENGE },
+  'CTS Maramureș': { walkIn: true, donorium: DONORIUM, bloodochallenge: BLOODOCHALLENGE },
+  'CTS Mehedinți': { walkIn: true, donorium: DONORIUM },
+  'CTS Mureș': { walkIn: true, donorium: DONORIUM },
+  'CTS Neamț': { walkIn: true, donorium: DONORIUM, bloodochallenge: BLOODOCHALLENGE },
+  'CTS Olt': { walkIn: true, donorium: DONORIUM, bloodochallenge: BLOODOCHALLENGE },
+  'CTS Petroșani': { walkIn: true, bloodochallenge: BLOODOCHALLENGE },
+  'CTS Prahova': { walkIn: true, bloodochallenge: BLOODOCHALLENGE },
+  'CTS Satu Mare': { walkIn: true, bloodochallenge: BLOODOCHALLENGE },
+  'CTS Sibiu': { walkIn: false, donorium: DONORIUM, bloodochallenge: BLOODOCHALLENGE },
+  'CTS Suceava': { walkIn: true, donorium: DONORIUM, bloodochallenge: BLOODOCHALLENGE },
+  'CTS Sălaj': { walkIn: true, bloodochallenge: BLOODOCHALLENGE },
+  'CTS Teleorman': { walkIn: true, donorium: DONORIUM, bloodochallenge: BLOODOCHALLENGE },
+  'CTS Tulcea': { walkIn: true, donorium: DONORIUM },
+  'CTS Vaslui': { walkIn: true, donorium: DONORIUM, bloodochallenge: BLOODOCHALLENGE },
+  'CTS Vrancea': { walkIn: true, donorium: DONORIUM },
+  'CTS Vâlcea': { walkIn: true, donorium: DONORIUM, bloodochallenge: BLOODOCHALLENGE },
+  'Spitalul Clinic de Urgență (Floreasca)': { walkIn: true },
+  'Spitalul Universitar': { walkIn: true },
+  'Spitalul Clinic „Prof. Dr. D. Gerota”': { walkIn: true, phone: { number: '021.303.7080', extension: '28180' } }
+};
+
 window.FDBS_DATA = {
   centres: [
     ['CRTS Timișoara','Timișoara','Timiș','45.737144','21.240118','07:30–13:30'],['CTS Sălaj','Zalău','Sălaj','47.195311','23.045391','07:30–12:00'],['CTS Vrancea','Focșani','Vrancea','45.705036','27.193296','L–J 08:00–13:00 · V 08:00–12:00'],['CTS Vâlcea','Râmnicu Vâlcea','Vâlcea','45.107872','24.363859','07:30–12:00'],['CTS Tulcea','Tulcea','Tulcea','45.177656','28.782682','07:30–11:00'],['CTS Teleorman','Alexandria','Teleorman','43.970303','25.332887','07:30–13:30'],['CTS Mureș','Târgu Mureș','Mureș','46.560582','24.583088','07:30–13:00'],['CTS Suceava','Suceava','Suceava','47.638604','26.240790','07:30–12:00'],['CTS Ialomița','Slobozia','Ialomița','44.567967','27.357847','08:00–13:00'],['CTS Sibiu','Sibiu','Sibiu','45.794567','24.159404','07:30–13:00'],
@@ -94,7 +152,7 @@ window.FDBS_DATA = {
     ['CTS Harghita','Miercurea Ciuc','Harghita','46.3539207','25.806833','07:30–11:30'],['CTS Covasna','Sfântu Gheorghe','Covasna','45.861377','25.787716','08:00–12:00'],['CTS Gorj','Târgu Jiu','Gorj','45.032880','23.274310','08:00–12:00'],['CTS Giurgiu','Giurgiu','Giurgiu','43.894500','25.957210','07:30–13:00'],['CRTS Galați','Galați','Galați','45.426275','28.036627','L–J 08:00–13:00 · V 08:00–12:00'],['CTS Deva','Deva','Hunedoara','45.874536','22.907132','08:00–13:00'],['CTS Dâmbovița','Târgoviște','Dâmbovița','44.919720','25.456603','07:30–13:30'],['CRTS Constanța','Constanța','Constanța','44.186626','28.641157','07:30–13:30'],['CRTS Cluj','Cluj-Napoca','Cluj','46.775749','23.597750','07:30–13:30'],['CTS Călărași','Călărași','Călărași','44.206472','27.316847','08:00–12:00'],['CTS Buzău','Buzău','Buzău','45.146428','26.849871',''],['CTS Brașov','Brașov','Brașov','45.651391','25.599072','Luni–Joi 07:00–12:00 · Vineri 07:00–11:30'],
     ['CTS Brăila','Brăila','Brăila','45.269659','27.967396','07:30–11:00'],['CTS Botoșani','Botoșani','Botoșani','47.741933','26.661595',''],['CTS Bistrița','Bistrița','Bistrița-Năsăud','47.1294692','24.4845508','07:30–13:00'],['CTS Vaslui','Bârlad','Vaslui','46.232090','27.666587','07:30–12:30'],['CTS Maramureș','Baia Mare','Maramureș','47.657672','23.559924','07:30–13:00'],['CTS Bacău','Bacău','Bacău','46.559074','26.910925','07:30–12:30'],['CTS Arad','Arad','Arad','46.182743','21.306915','07:30–13:30'],['CTS Alba','Alba Iulia','Alba','46.072273','23.554879','07:30–11:00'],['CRTS Dolj','Craiova','Dolj','44.305912','23.791097','07:30–13:30'],['CTS Câmpulung','Câmpulung Muscel','Argeș','45.2753549','25.0461083',''],
     ['CTS București','București','București','44.453758','26.079757','07:30–13:30'],['CTS MApN — Spitalul Militar','București','București','44.442995','26.073507','07:00–12:00'],['Spitalul Universitar','București','București','44.436055','26.072064','08:00–12:30'],['Spitalul Clinic „Prof. Dr. D. Gerota”','București','București','44.440621','26.123954','08:30–12:00'],['Spitalul Clinic de Urgență (Floreasca)','București','București','44.453503','26.101105','07:30–12:00']
-  ].map((x,i)=>({id:i,name:x[0],city:x[1],county:x[2],lat:+x[3],lng:+x[4],hours:x[5],days:'Luni–Vineri',secondaryPhone:x[0]==='CTS Gorj'?'0774.665.887':'',phone:x[0]==='CTS Gorj'?'0353.414.174':x[0]==='CTS Covasna'?'0267.311.980':x[0]==='CTS Harghita'?'0366.401.521':'',email:'',address:FDBS_CENTRE_ADDRESSES[x[0]]||'Adresă editabilă în CMS',notes:FDBS_CENTRE_NOTES[x[0]]||[],apheresisBooking:x[0]==='CTS București'?{text:'Donatorii fidelizați pot face programări pentru citafereză la numărul',phone:'0787.522.150'}:null,verified:x[5]?'FDBS confirmat':'De completat',active:true})),
+  ].map((x,i)=>({id:i,name:x[0],city:x[1],county:x[2],lat:+x[3],lng:+x[4],hours:x[5],days:'Luni–Vineri',secondaryPhone:x[0]==='CTS Gorj'?'0774.665.887':'',phone:x[0]==='CTS Gorj'?'0353.414.174':x[0]==='CTS Covasna'?'0267.311.980':x[0]==='CTS Harghita'?'0366.401.521':'',email:'',address:FDBS_CENTRE_ADDRESSES[x[0]]||'Adresă editabilă în CMS',notes:FDBS_CENTRE_NOTES[x[0]]||[],booking:FDBS_CENTRE_BOOKING[x[0]]||null,apheresisBooking:x[0]==='CTS București'?{text:'Donatorii fidelizați pot face programări pentru citafereză la numărul',phone:'0787.522.150'}:null,verified:x[5]?'FDBS confirmat':'De completat',active:true})),
   faqs: [
     ['Pot să donez?','Cine poate dona sânge?','În general, poți dona dacă ai între 18 și 60 de ani, cântărești între 50 și 130 kg, ești într-o stare bună de sănătate și îndeplinești criteriile medicale. Decizia finală aparține medicului care face triajul.','eligibilitate varsta greutate'],
     ['Pot să donez?','Am sub 50 kg. Pot dona o cantitate mai mică?','Nu. În România se recoltează o cantitate standard de aproximativ 450 ml.','greutate kilograme'],

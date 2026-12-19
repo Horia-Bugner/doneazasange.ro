@@ -89,10 +89,11 @@ const FDBS_CENTRE_NOTES = {
 
 /* Cum se poate dona la fiecare centru. Completează doar ce este confirmat; câmpurile lipsă nu se afișează.
    walkIn: true = primește donatori fără programare, false = doar cu programare.
-   donorium / bloodochallenge: linkul de programare pentru centru.
+   donorium / bloodochallenge: DONORIUM / BLOODOCHALLENGE (sau un link anume pentru centru).
    phone: { number, extension, hours } pentru programări telefonice. */
-const DONORIUM = 'https://donorium.ro/#descarca';
-const BLOODOCHALLENGE = 'https://bloodochallenge.com/';
+/* Linkurile se aleg după sistemul de operare: Android → Google Play, iPhone/iPad → App Store, altfel site-ul aplicației. */
+const DONORIUM = { web: 'https://donorium.ro/#descarca', android: 'https://play.google.com/store/apps/details?id=ro.donorium.app', ios: 'https://apps.apple.com/ro/app/donorium/id1444729150' };
+const BLOODOCHALLENGE = { web: 'https://bloodochallenge.com/', android: 'https://play.google.com/store/apps/details?id=com.fourgirlsforchange.bloodochallenge', ios: 'https://apps.apple.com/ro/app/bloodochallenge/id1543200460' };
 const FDBS_CENTRE_BOOKING = {
   'CRTS Cluj': { walkIn: true, donorium: DONORIUM, bloodochallenge: BLOODOCHALLENGE },
   'CRTS Constanța': { walkIn: true, donorium: DONORIUM, phone: { number: '0774.665.815', hours: 'Luni–Vineri, 12:30–14:30' } },

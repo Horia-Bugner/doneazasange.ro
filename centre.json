@@ -775,9 +775,11 @@
       "hours": "07:30–13:30",
       "phoneNumbers": [],
       "email": null,
-      "notes": [],
-      "scheduleDate": "2026-08-18",
-      "scheduleDateLabel": "Program verificat la 18 august 2026"
+      "notes": [
+        "Program de sărbători: 24 și 31 decembrie: 07:30–11:30."
+      ],
+      "scheduleDate": "2026-12-19",
+      "scheduleDateLabel": "Program verificat la 19 decembrie 2026"
     },
     {
       "id": "cts-campulung",

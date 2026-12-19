@@ -91,7 +91,7 @@ const FDBS_CENTRE_NOTES = {
    walkIn: true = primește donatori fără programare, false = doar cu programare.
    donorium / bloodochallenge: linkul de programare pentru centru.
    phone: { number, extension, hours } pentru programări telefonice. */
-const DONORIUM = 'https://donorium.ro/';
+const DONORIUM = 'https://donorium.ro/#descarca';
 const BLOODOCHALLENGE = 'https://bloodochallenge.com/';
 const FDBS_CENTRE_BOOKING = {
   'CRTS Cluj': { walkIn: true, donorium: DONORIUM, bloodochallenge: BLOODOCHALLENGE },

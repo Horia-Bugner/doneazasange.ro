@@ -7,7 +7,7 @@ window.fdbsSearchText=value=>{if(window.FDBS_LANG==='en')return value.replace(/b
 window.fdbsEnglishText=function(value){
  const key=value.trim();if(!key)return value;const dict=window.FDBS_EN||{};let result=dict[key];
  if(result===undefined){
-  result=key.replace(/^(\d+) (?:locații|locație|de locații)$/,'$1 locations').replace(/^(\d+) întrebări rămase$/,'$1 questions remaining').replace(/^(\d+) fotografii$/,'$1 photographs').replace(/^(\d+) centre în București$/,'$1 centres in Bucharest').replace(/^Sectorul (\d+)$/,'District $1');
+  result=key.replace(/^(\d+) (?:locații|locație|de locații)$/,'$1 locations').replace(/^(\d+) întrebări rămase$/,'$1 questions remaining').replace(/^(\d+) fotografii$/,'$1 photographs').replace(/^(\d+) centre în București$/,'$1 centres in Bucharest').replace(/^(\d+) puncte în București$/,'$1 collection points in Bucharest').replace(/^Sectorul (\d+)$/,'District $1');
   if(key.startsWith('Luni–Vineri'))result=key.replace('Luni–Vineri','Monday–Friday');
   if(key.startsWith('Redă: '))result='Play: '+fdbsText(key.slice(6));
   if(key.startsWith('Mărește: '))result='Enlarge: '+fdbsText(key.slice(9));
@@ -20,7 +20,7 @@ window.fdbsText=function(value){
  const key=value.trim(),dict=window.FDBS_HU||{};
  let result=dict[key];
  if(result===undefined){
-  result=key.replace(/^(\d+) (?:locații|locație|de locații)$/,'$1 helyszín').replace(/^(\d+) întrebări rămase$/,'$1 további kérdés').replace(/^(\d+) fotografii$/,'$1 fénykép').replace(/^(\d+) centre în București$/,'$1 központ Bukarestben');
+  result=key.replace(/^(\d+) (?:locații|locație|de locații)$/,'$1 helyszín').replace(/^(\d+) întrebări rămase$/,'$1 további kérdés').replace(/^(\d+) fotografii$/,'$1 fénykép').replace(/^(\d+) centre în București$/,'$1 központ Bukarestben').replace(/^(\d+) puncte în București$/,'$1 véradóhely Bukarestben');
   if(key.startsWith('Luni–Vineri'))result=key.replace('Luni–Vineri','Hétfő–péntek');
   if(key.startsWith('Redă: '))result='Lejátszás: '+fdbsText(key.slice(6));
   if(key.startsWith('Mărește: '))result='Nagyítás: '+fdbsText(key.slice(9));

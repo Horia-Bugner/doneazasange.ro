@@ -89,6 +89,7 @@ const FDBS_CENTRE_NOTES = {
 
 /* Cum se poate dona la fiecare centru. Completează doar ce este confirmat; câmpurile lipsă nu se afișează.
    walkIn: true = primește donatori fără programare, false = doar cu programare.
+   collectionPoint: true = punct de colectă (spital), nu centru de transfuzie.
    donorium / bloodochallenge: DONORIUM / BLOODOCHALLENGE (sau un link anume pentru centru).
    phone: { number, extension, hours } pentru programări telefonice. */
 /* Linkurile se aleg după sistemul de operare: Android → Google Play, iPhone/iPad → App Store, altfel site-ul aplicației. */
@@ -140,9 +141,9 @@ const FDBS_CENTRE_BOOKING = {
   'CTS Vaslui': { walkIn: true, donorium: DONORIUM, bloodochallenge: BLOODOCHALLENGE },
   'CTS Vrancea': { walkIn: true, donorium: DONORIUM },
   'CTS Vâlcea': { walkIn: true, donorium: DONORIUM, bloodochallenge: BLOODOCHALLENGE },
-  'Spitalul Clinic de Urgență (Floreasca)': { walkIn: true },
-  'Spitalul Universitar': { walkIn: true },
-  'Spitalul Clinic „Prof. Dr. D. Gerota”': { walkIn: true, phone: { number: '021.303.7080', extension: '28180' } }
+  'Spitalul Clinic de Urgență (Floreasca)': { walkIn: true, collectionPoint: true },
+  'Spitalul Universitar': { walkIn: true, collectionPoint: true },
+  'Spitalul Clinic „Prof. Dr. D. Gerota”': { walkIn: true, collectionPoint: true, phone: { number: '021.303.7080', extension: '28180' } }
 };
 
 window.FDBS_DATA = {

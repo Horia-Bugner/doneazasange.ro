@@ -199,3 +199,4 @@ html[lang="hu"] .site-header nav{gap:.8rem;font-size:13px}html[lang="hu"] .page-
 .criteria-plan-steps .step{align-items:baseline}.criteria-plan-steps .step>div>p:first-child{margin-top:0}
 .criteria-plan-download{margin-top:18px}
 @media(min-width:761px){.criteria-plan-steps .step-number{position:relative;top:.24em}}
+@media(max-width:760px){.site-header:not(.open) .header-actions{display:none}.site-header.open{padding-top:9.5px}}

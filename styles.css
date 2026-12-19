@@ -196,3 +196,5 @@ html[lang="hu"] .site-header nav{gap:.8rem;font-size:13px}html[lang="hu"] .page-
 .centre-note{display:block;margin-bottom:8px}
 
 .map-popover-close{position:absolute;top:6px;right:6px;z-index:1;width:30px;height:30px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:transparent;color:var(--muted);font-size:23px;line-height:1;cursor:pointer}.map-popover-close:hover,.map-popover-close:focus-visible{background:var(--paper);color:var(--ink)}.map-popover-close:focus-visible{outline:2px solid var(--red);outline-offset:2px}.map-popover-close+b{padding-right:24px}
+.criteria-plan-steps{margin-top:40px}.criteria-plan-steps .step>div>p:first-child{margin-top:10px}
+@media(max-width:760px){.criteria-plan-steps .step>div>p:first-child{margin-top:0}}

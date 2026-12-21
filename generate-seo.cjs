@@ -42,6 +42,7 @@ function centreNode(c){
  const hu=c.url.includes('/hu/'),en=c.url.includes('/en/'),dictionary=hu||en?JSON.parse(read('i18n/'+(hu?'hu':'en')+'.json')):{};node.description=description.map(s=>dictionary[s]||s.replace(hu||en?/Luni–Vineri/g:/$^/g,hu?'Hétfő–péntek':'Monday–Friday')).join(' ');
  const times=c.hours?.match(/^(\d{2}:\d{2})[–-](\d{2}:\d{2})$/);
  if(times && c.days==='Luni–Vineri')node.openingHoursSpecification={'@type':'OpeningHoursSpecification',dayOfWeek:days,opens:times[1],closes:times[2]};
+ const special=holidaySpecs(c);if(special.length)node.specialOpeningHoursSpecification=special;
  if(c.url.includes('/hu/')){node.name=huPlace(node.name);node.address.addressLocality=huPlace(node.address.addressLocality);node.address.addressRegion=JSON.parse(read('i18n/hu-counties.json'))[c.county]||huPlace(c.county);node.description=huPlace(node.description)}return node;
 }
 function pageFiles(dir='') {
@@ -51,7 +52,19 @@ function pageFiles(dir='') {
   return e.name==='index.html'?[rel]:[];
  });
 }
-const files=pageFiles().sort();const pages=files.map(file=>{const html=read(file),canonical=html.match(/<link rel="canonical" href="([^\"]+)"/);assert(canonical,`No canonical: ${file}`);const url=canonical[1];assert(url.startsWith(origin+'/'));return {file,html,url,title:plain(html.match(/<title>([\s\S]*?)<\/title>/)[1]),description:plain(html.match(/<meta name="description" content="([^\"]*)"/)?.[1]||'')};});
+const season=context.window.FDBS_DATA.holidaySeason;
+const holidayHours=c=>c.notes.map(n=>plain(n).match(/^Program de sărbători: (.+?)\.?$/)?.[1]).find(Boolean)||'';
+// Romanian heads carry the holiday hours while they are current; HU/EN heads come from their generators.
+function holidayHead(file,html){
+ const setTitle=t=>{html=html.replace(/<title>[\s\S]*?<\/title>/,()=>`<title>${escapeXml(t)}</title>`)},setDescription=d=>{html=html.replace(/(<meta name="description" content=")[^"]*(")/,(_,a,b)=>a+escapeXml(d)+b)};
+ const city=file.match(/^centre\/([^/]+)\/index\.html$/)?.[1];
+ if(city){const own=centres.filter(c=>slug(c.city)===city);if(!own.length)return html;const hours=own.map(holidayHours).filter(Boolean).join('; ');setTitle(`Donare de sânge în ${own[0].city}${hours?`: program de sărbători ${season.year}`:''} — FDBS`);setDescription(`Adresă, program și indicații pentru donarea de sânge în ${own[0].city}.${hours?` Program de sărbători: ${hours}.`:''}`)}
+ if(file==='centre/index.html'){const open=centres.filter(holidayHours);setDescription('Harta centrelor de transfuzie și a punctelor de colectă din România.'+(open.length?` Program de sărbători pentru Crăciun ${season.year} și Anul Nou ${season.year+1}: ${open.map(c=>c.city).join(', ')}.`:''))}
+ return html;
+}
+function holidaySpecs(c){const m=holidayHours(centres.find(x=>x.name===c.name)).match(/^24 și 31 decembrie: (\d{2}:\d{2})–(\d{2}:\d{2})$/);if(!m)return [];const spec=(date,opens,closes)=>({'@type':'OpeningHoursSpecification',validFrom:date,validThrough:date,opens,closes}),y=season.year;
+ return [spec(`${y}-12-24`,m[1],m[2]),...[`${y}-12-25`,`${y}-12-26`].map(d=>spec(d,'00:00','00:00')),spec(`${y}-12-31`,m[1],m[2]),...['01','02','06','07'].map(d=>spec(`${y+1}-01-${d}`,'00:00','00:00'))]}
+const files=pageFiles().sort();const pages=files.map(file=>{const html=holidayHead(file,read(file)),canonical=html.match(/<link rel="canonical" href="([^\"]+)"/);assert(canonical,`No canonical: ${file}`);const url=canonical[1];assert(url.startsWith(origin+'/'));return {file,html,url,title:plain(html.match(/<title>([\s\S]*?)<\/title>/)[1]),description:plain(html.match(/<meta name="description" content="([^\"]*)"/)?.[1]||'')};});
 assert.equal(new Set(pages.map(p=>p.url)).size,pages.length);
 const urls=new Set(pages.map(p=>p.url));entries.forEach(c=>assert(urls.has(c.url),`Missing route ${c.url}`));
 const org={'@type':'Organization','@id':origin+'/#organization',name:'Fundația Donatorilor Benevoli de Sânge',alternateName:'FDBS',url:origin+'/',logo:origin+'/assets/logo-fdbs-oficial.jpg'};

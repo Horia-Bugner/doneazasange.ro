@@ -87,6 +87,19 @@ const FDBS_CENTRE_NOTES = {
   ]
 };
 
+/* Sezonul programului de sărbători. După data „until”, notele .holiday-schedule, secțiunea de pe /centre/ și titlurile dispar automat.
+   Pentru anul următor: actualizează notele „Program de sărbători” de mai sus, câmpurile de aici și traducerile din i18n/. */
+const FDBS_HOLIDAY_SEASON = {
+  year: 2026,
+  until: '2027-01-07',
+  heading: 'Program de sărbători la centrele de transfuzie: Crăciun 2026 și Anul Nou 2027',
+  closed: 'Toate centrele din țară sunt închise în zilele de sărbătoare națională: 25 și 26 decembrie, 1, 2, 6 și 7 ianuarie.',
+  others: 'Pentru celelalte centre nu avem un program special confirmat. Verifică înainte de deplasare.'
+};
+if (new Date() > new Date(`${FDBS_HOLIDAY_SEASON.until}T23:59:59+02:00`)) {
+  for (const name of Object.keys(FDBS_CENTRE_NOTES)) FDBS_CENTRE_NOTES[name] = FDBS_CENTRE_NOTES[name].filter(note => !note.includes('holiday-schedule'));
+}
+
 /* Note afișate doar în versiunea în engleză a site-ului. Se scriu direct în engleză. */
 const FDBS_CENTRE_NOTES_EN = {
   'Spitalul Universitar': [
@@ -155,6 +168,7 @@ const FDBS_CENTRE_BOOKING = {
 };
 
 window.FDBS_DATA = {
+  holidaySeason: FDBS_HOLIDAY_SEASON,
   centres: [
     ['CRTS Timișoara','Timișoara','Timiș','45.737144','21.240118','07:30–13:30'],['CTS Sălaj','Zalău','Sălaj','47.195311','23.045391','07:30–12:00'],['CTS Vrancea','Focșani','Vrancea','45.705036','27.193296','L–J 08:00–13:00 · V 08:00–12:00'],['CTS Vâlcea','Râmnicu Vâlcea','Vâlcea','45.107872','24.363859','07:30–12:00'],['CTS Tulcea','Tulcea','Tulcea','45.177656','28.782682','07:30–11:00'],['CTS Teleorman','Alexandria','Teleorman','43.970303','25.332887','07:30–13:30'],['CTS Mureș','Târgu Mureș','Mureș','46.560582','24.583088','07:30–13:00'],['CTS Suceava','Suceava','Suceava','47.638604','26.240790','07:30–12:00'],['CTS Ialomița','Slobozia','Ialomița','44.567967','27.357847','08:00–13:00'],['CTS Sibiu','Sibiu','Sibiu','45.794567','24.159404','07:30–13:00'],
     ['CTS Satu Mare','Satu Mare','Satu Mare','47.783298','22.857931','07:30–12:00'],['CTS Caraș-Severin','Reșița','Caraș-Severin','45.290125','21.885734','08:00–13:00'],['CTS Prahova','Ploiești','Prahova','44.941406','25.993446','07:30–12:30'],['CTS Argeș','Pitești','Argeș','44.864053','24.859410','08:00–13:00'],['CTS Neamț','Piatra Neamț','Neamț','46.925872','26.371716','07:00–12:30'],['CTS Petroșani','Petroșani','Hunedoara','45.411485','23.375486','08:00–11:00'],['CTS Bihor','Oradea','Bihor','47.064358','21.945036','07:30–13:00'],['CTS Olt','Slatina','Olt','44.424562','24.373993','08:30–12:30'],['CTS Mehedinți','Drobeta-Turnu Severin','Mehedinți','44.630752','22.673040','07:00–12:00'],['CTS Iași','Iași','Iași','47.169666','27.580380','07:30–13:30'],['CTS Hunedoara','Hunedoara','Hunedoara','45.749928','22.907494','08:00–12:45'],

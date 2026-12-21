@@ -208,3 +208,6 @@ html[lang="hu"] .site-header nav{gap:.8rem;font-size:13px}html[lang="hu"] .page-
 .nav-chevron{display:inline-block;vertical-align:middle;margin-left:1px;position:relative;top:-1px}
 @media(max-width:760px){.centres-page-hero{padding:22px 18px 18px}.centres-page-hero h1{font-size:clamp(34px,10.5vw,44px);line-height:1;margin:0 0 8px}.centres-page-hero p{font-size:15px;line-height:1.5;margin:0}.centres-page-hero+.section{padding-top:14px}}
 @media(max-width:760px){#centre-map{aspect-ratio:5/4;--map-y-offset:8%;--map-y-scale:1.25}#centre-map .country-outline{height:125%!important;top:-10%!important}}
+
+.holiday-hours{margin:0 0 32px;padding:22px 26px;background:var(--white);border:1px solid var(--line);border-left:5px solid var(--red)}.holiday-hours h2{margin:0 0 14px;font-size:clamp(22px,2.4vw,30px);line-height:1.2}.holiday-hours ul{margin:0 0 14px;padding:0;list-style:none}.holiday-hours li{padding:6px 0;font-size:17px}.holiday-hours li a{font-weight:700;color:var(--red);text-decoration:underline}.holiday-hours p{margin:6px 0 0;color:var(--muted);line-height:1.5}
+@media(max-width:760px){.holiday-hours{margin-bottom:22px;padding:18px}.holiday-hours li{font-size:16px}.holiday-hours li a{display:block}}

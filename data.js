@@ -50,7 +50,7 @@ const FDBS_CENTRE_ADDRESSES = {
 };
 
 const FDBS_CENTRE_NOTES = {
-  'CTS Gorj': ["CTS Gorj efectuează colecte mobile cu un minimum de 25-30 donatori anunțați.","Perioada minimă între 2 donări de sânge total este de 72 zile calendaristice.","Donatorii de peste 50 ani trebuie să prezinte: EKG + adeverință de la medicul de familie că nu sunt luați în evidență cu boli cronice."],
+  'CTS Gorj': ["CTS Gorj efectuează colecte mobile cu un minimum de 25-30 donatori anunțați.","Perioada minimă între 2 donări de sânge total este de 72 zile calendaristice.","Donatorii de peste 50 ani trebuie să prezinte: EKG + adeverință de la medicul de familie că nu sunt luați în evidență cu boli cronice.",'<span class="holiday-schedule">Program de sărbători: 8 ianuarie: închis.</span>'],
   'CTS Covasna': ['Centrul realizează colecte mobile la Târgu Secuiesc în ultima miercuri a fiecărei luni, cu excepția lunilor de vară, dar și la Întorsura Buzăului, Barcani și Covasna.', 'Perioada minimă între două donări de sânge este de 3 luni, iar donatorii cu vârsta peste 50 de ani trebuie să aducă o adeverință de la medicul de familie.'],
   'CTS Harghita': ['Perioada minimă dintre două donări de sânge este de 80 de zile. Bărbații pot dona de maximum 4 ori pe an, iar femeile de maximum 3.', 'Centrul face colecte mobile în Odorheiul Secuiesc, în clădirea policlinicii, în fiecare marți (8:00-12:00 sau ultimul donator) și în fiecare primă și a treia miercuri din lună în Gheorgheni (8:00 - 11:00), în vechea clădire a policlinicii.'],
   'CTS Arad': ['Donatorii de peste 50 de ani trebuie să aducă o adeverință de la medicul de familie înainte de prima donare.', 'Centrul organizează colecte mobile pentru minimum 20 de donatori înscriși.', 'Donatorii bărbați trebuie să aștepte minimum 75 de zile între donările de sânge întreg, iar femeile minimum 92 de zile.'],
@@ -91,7 +91,7 @@ const FDBS_CENTRE_NOTES = {
    Pentru anul următor: actualizează notele „Program de sărbători” de mai sus, câmpurile de aici și traducerile din i18n/. */
 const FDBS_HOLIDAY_SEASON = {
   year: 2026,
-  until: '2027-01-07',
+  until: '2027-01-08',
   heading: 'Program de sărbători la centrele de transfuzie: Crăciun 2026 și Anul Nou 2027',
   closed: 'Toate centrele din țară sunt închise în zilele de sărbătoare națională: 25 și 26 decembrie, 1, 2, 6 și 7 ianuarie.',
   others: 'Pentru celelalte centre nu avem un program special confirmat. Verifică înainte de deplasare.'
@@ -207,7 +207,7 @@ window.FDBS_CITY_SEO = function (centres) {
   const holiday = c => (c.notes || []).map(n => n.replace(/<[^>]*>/g, '').match(/^Program de sărbători: (.+?)\.?$/)?.[1]).find(Boolean) || '';
   const bookable = c => Boolean(c.booking && (c.booking.donorium || c.booking.bloodochallenge || c.booking.phone));
   const hours = c => !c.hours ? '' : /^\d{2}:\d{2}/.test(c.hours) ? `${c.days}, ${c.hours}` : c.hours;
-  const suffix = centres.some(holiday) ? `program de sărbători ${season.year}` : !centres.some(hours) ? 'adresă și programare' : centres.some(bookable) ? 'program și programare' : 'program și adresă';
+  const suffix = centres.some(c => holiday(c).includes('decembrie')) ? `program de sărbători ${season.year}` : !centres.some(hours) ? 'adresă și programare' : centres.some(bookable) ? 'program și programare' : 'program și adresă';
   const title = `Donare de sânge în ${city}: ${suffix} — FDBS`;
   if (centres.length > 1) return { title, description: `Unde poți dona sânge în ${city}: ${centres.length} locuri, cu adrese, program și programare. ${centres.map(c => c.name).join(', ')}.` };
   const c = centres[0], walkIn = c.booking?.walkIn === false ? ' Doar cu programare.' : c.booking?.walkIn && !c.booking.walkInNote ? ' Poți dona și fără programare.' : '';

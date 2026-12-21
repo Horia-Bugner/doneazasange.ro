@@ -90,6 +90,7 @@ const FDBS_CENTRE_NOTES = {
 /* Cum se poate dona la fiecare centru. Completează doar ce este confirmat; câmpurile lipsă nu se afișează.
    walkIn: true = primește donatori fără programare, false = doar cu programare.
    collectionPoint: true = punct de colectă (spital), nu centru de transfuzie.
+   walkInNote: text propriu sub „Poți veni fără programare” (înlocuiește textul standard).
    donorium / bloodochallenge: DONORIUM / BLOODOCHALLENGE (sau un link anume pentru centru).
    phone: { number, extension, hours } pentru programări telefonice. */
 /* Linkurile se aleg după sistemul de operare: Android → Google Play, iPhone/iPad → App Store, altfel site-ul aplicației. */
@@ -108,7 +109,7 @@ const FDBS_CENTRE_BOOKING = {
   'CTS Bihor': { walkIn: true, bloodochallenge: BLOODOCHALLENGE },
   'CTS Bistrița': { walkIn: true, bloodochallenge: BLOODOCHALLENGE },
   'CTS Botoșani': { walkIn: true, donorium: DONORIUM, bloodochallenge: BLOODOCHALLENGE },
-  'CTS Brașov': { walkIn: true, donorium: DONORIUM, bloodochallenge: BLOODOCHALLENGE },
+  'CTS Brașov': { walkIn: true, walkInNote: 'în timpul programului centrului dacă ai donat în ultimele 12 luni.', donorium: DONORIUM, bloodochallenge: BLOODOCHALLENGE },
   'CTS Brăila': { walkIn: true },
   'CTS București': { walkIn: true, donorium: DONORIUM, bloodochallenge: BLOODOCHALLENGE },
   'CTS Buzău': { walkIn: true, bloodochallenge: BLOODOCHALLENGE },

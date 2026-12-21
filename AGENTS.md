@@ -48,6 +48,10 @@ This folder is the canonical Codex project for the FDBS website. Make site chang
 
 ## Before publishing
 
+- Run the generators in this order after source edits: `generate-ro.cjs`, `generate-en.cjs`, `generate-hu.cjs`, `generate-seo.cjs`. The first writes the rendered Romanian content into each Romanian page, so the text is in the HTML before scripts run.
+- Romanian city page titles and search descriptions come from `FDBS_CITY_SEO` in `data.js`.
+- Holiday hours: the `Program de sărbători` notes and `FDBS_HOLIDAY_SEASON` in `data.js` feed the `/centre/` box, titles, descriptions and JSON-LD. They stop showing after `until`; run the generators once after that date.
+- Use the smaller images in `assets/optimized/` on pages and keep the originals in `assets/`.
 - Run `node generate-seo.cjs` after source edits to keep JSON-LD, `centre.json`, and `sitemap.xml` aligned. Commit `.seo-state.json` to preserve accurate sitemap change dates, but do not deploy it or the generator.
 - Keep centre directory metadata based on the same approved source and rendered schedule information. Do not treat metadata generation as medical or schedule verification.
 - Publish translated counterparts with reciprocal RO/HU/EN hreflang; do not advertise missing translations.

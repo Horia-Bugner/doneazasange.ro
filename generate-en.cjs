@@ -1,7 +1,7 @@
 // Generate fully rendered English counterparts; then run generate-seo.cjs.
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http');
 const {chromium}=require('playwright');
-const root=__dirname,version='20261222-sarbatori';
+const root=__dirname,version='20261222-texte-ro';
 const dict=JSON.parse(fs.readFileSync(path.join(root,'i18n/en.json'),'utf8'));
 fs.writeFileSync(path.join(root,'i18n/en.js'),'window.FDBS_EN='+JSON.stringify(dict)+';\n');
 function files(dir=''){return fs.readdirSync(path.join(root,dir),{withFileTypes:true}).flatMap(e=>{const rel=path.posix.join(dir,e.name);return e.isDirectory()?['hu','en','assets','wp-content','node_modules','i18n'].includes(e.name)||e.name.startsWith('.')?[]:files(rel):e.name==='index.html'?[rel]:[]})}
@@ -21,7 +21,7 @@ const server=http.createServer((req,res)=>{let file=path.join(root,decodeURIComp
  const browser=await chromium.launch({channel:'msedge',headless:true});try{const page=await browser.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.route('https://**/*',r=>r.abort());
  for(const file of pages){
   const dest=path.join(root,'en',file);await page.goto(origin+'/en/'+file,{waitUntil:'domcontentloaded'});await page.waitForSelector('main h1,main h2',{state:'attached'});
-  const data=await page.evaluate(()=>{fdbsTranslateDOM(document.body);fdbsUpdateLanguage();return {title:document.title,description:document.querySelector('main .page-hero p,main .hero p')?.textContent.trim()||document.querySelector('main h1,main h2').textContent,parts:Object.fromEntries(['main','.site-header','.site-footer','#footer-cta','.cookie-banner','.skip-link'].map(sel=>[sel,document.querySelector(sel)?.outerHTML]))}});
+  const data=await page.evaluate(()=>{fdbsTranslateDOM(document.body);document.querySelectorAll('main .hero').forEach(hero=>{hero.removeAttribute('style');hero.style.setProperty('--hero-image','none')});fdbsUpdateLanguage();return {title:document.title,description:document.querySelector('main .page-hero p,main .hero p')?.textContent.trim()||document.querySelector('main h1,main h2').textContent,parts:Object.fromEntries(['main','.site-header','.site-footer','#footer-cta','.cookie-banner','.skip-link'].map(sel=>[sel,document.querySelector(sel)?.outerHTML]))}});
   if(file==='index.html')data.description='Complete information about blood donation';let html=fs.readFileSync(dest,'utf8');html=html.replace(/<title>[\s\S]*?<\/title>/,'<title>'+escape(data.title)+'</title>').replace(/(<meta name="description" content=")[^"]*("\s*\/>)/,(_,a,b)=>a+escape(data.description)+b);
   html=html.replace(/(<meta property="og:title" content=")[^"]*("\s*\/>)/,(_,a,b)=>a+escape(data.title)+b).replace(/(<meta property="og:description" content=")[^"]*("\s*\/>)/,(_,a,b)=>a+escape(data.description)+b);
   const replacements=[['main',/<main\b[\s\S]*?<\/main>/],['.site-header',/<header\b[\s\S]*?<\/header>/],['.site-footer',/<footer\b[\s\S]*?<\/footer>/],['#footer-cta',/<section\b[^>]*id="footer-cta"[\s\S]*?<\/section>/],['.cookie-banner',/<div class="cookie-banner"[^\n]*<\/div>/],['.skip-link',/<a class="skip-link"[\s\S]*?<\/a>/]];

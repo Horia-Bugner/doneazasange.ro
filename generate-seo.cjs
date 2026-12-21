@@ -58,7 +58,7 @@ const holidayHours=c=>c.notes.map(n=>plain(n).match(/^Program de sărbători: (.
 function holidayHead(file,html){
  const setTitle=t=>{html=html.replace(/<title>[\s\S]*?<\/title>/,()=>`<title>${escapeXml(t)}</title>`)},setDescription=d=>{html=html.replace(/(<meta name="description" content=")[^"]*(")/,(_,a,b)=>a+escapeXml(d)+b)};
  const city=file.match(/^centre\/([^/]+)\/index\.html$/)?.[1];
- if(city){const own=centres.filter(c=>slug(c.city)===city);if(!own.length)return html;const hours=own.map(holidayHours).filter(Boolean).join('; ');setTitle(`Donare de sânge în ${own[0].city}${hours?`: program de sărbători ${season.year}`:''} — FDBS`);setDescription(`Adresă, program și indicații pentru donarea de sânge în ${own[0].city}.${hours?` Program de sărbători: ${hours}.`:''}`)}
+ if(city){const own=centres.filter(c=>slug(c.city)===city);if(!own.length)return html;const seo=context.window.FDBS_CITY_SEO(own);setTitle(seo.title);setDescription(seo.description)}
  if(file==='centre/index.html'){const open=centres.filter(holidayHours);setDescription('Harta centrelor de transfuzie și a punctelor de colectă din România.'+(open.length?` Program de sărbători pentru Crăciun ${season.year} și Anul Nou ${season.year+1}: ${open.map(c=>c.city).join(', ')}.`:''))}
  return html;
 }

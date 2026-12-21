@@ -200,3 +200,16 @@ window.FDBS_DATA = {
     ['1996–2000','Începuturile FDBS','Primele inițiative pentru promovarea donării benevole.'],['2001–2004','O comunitate în creștere','Informare și mobilizare în jurul donării regulate.'],['2005–2009','Campanii și parteneriate','FDBS ajunge la mai mulți donatori și comunități.'],['2010–2014','Proiecte naționale','Experiența donatorului intră tot mai mult în centrul activității.'],['2015–2019','Instrumente noi','Inițiative digitale și comunități active de donatori.'],['2020–prezent','Donorium și criterii actualizate','Peste 240.000 de utilizatori Donorium și demersuri pentru criterii bazate pe dovezi.']
   ]
 };
+
+/* Titlul din căutări și descrierea pentru paginile orașelor. Folosite de app.js și de generate-seo.cjs. */
+window.FDBS_CITY_SEO = function (centres) {
+  const city = centres[0].city, season = window.FDBS_DATA.holidaySeason;
+  const holiday = c => (c.notes || []).map(n => n.replace(/<[^>]*>/g, '').match(/^Program de sărbători: (.+?)\.?$/)?.[1]).find(Boolean) || '';
+  const bookable = c => Boolean(c.booking && (c.booking.donorium || c.booking.bloodochallenge || c.booking.phone));
+  const hours = c => !c.hours ? '' : /^\d{2}:\d{2}/.test(c.hours) ? `${c.days}, ${c.hours}` : c.hours;
+  const suffix = centres.some(holiday) ? `program de sărbători ${season.year}` : !centres.some(hours) ? 'adresă și programare' : centres.some(bookable) ? 'program și programare' : 'program și adresă';
+  const title = `Donare de sânge în ${city}: ${suffix} — FDBS`;
+  if (centres.length > 1) return { title, description: `Unde poți dona sânge în ${city}: ${centres.length} locuri, cu adrese, program și programare. ${centres.map(c => c.name).join(', ')}.` };
+  const c = centres[0], walkIn = c.booking?.walkIn === false ? ' Doar cu programare.' : c.booking?.walkIn && !c.booking.walkInNote ? ' Poți dona și fără programare.' : '';
+  return { title, description: `Centrul de transfuzii din ${city} (${c.name}): ${c.address}.${hours(c) ? ` Program: ${hours(c)}.` : ''}${holiday(c) ? ` Program de sărbători: ${holiday(c)}.` : ''}${walkIn}` };
+};

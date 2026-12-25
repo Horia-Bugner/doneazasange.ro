@@ -172,7 +172,9 @@ function nextDonationDate(value,name,sex){
   'CTS Covasna':{female:92,male:92},
   'CTS Brașov':{female:92,male:74},
   'CTS Harghita':{female:80,male:80},
-  'CTS Arad':{male:75}
+  'CTS Arad':{female:92,male:75},
+  'CTS Alba':{female:92,male:73},
+  'CTS Bihor':{female:90,male:70}
  };
  const days=intervals[name]?.[sex]??58;
  date.setUTCDate(date.getUTCDate()+days);return date;
@@ -185,7 +187,7 @@ function donationInputDate(value){
 function nextDonationForm(){return `<div class="next-donation"><label>Sexul donatorului<select data-donation-sex aria-label="Sexul donatorului" required><option value="">Alege sexul</option><option value="male">Bărbat</option><option value="female">Femeie</option></select></label><label>Dacă ai donat pe <span class="donation-date-control"><input type="text" data-donation-date aria-label="Data ultimei donări" placeholder="${window.FDBS_LANG==='hu'?'éééé.hh.nn.':window.FDBS_LANG==='en'?'dd/mm/yyyy':'zz/ll/aaaa'}" maxlength="11" autocomplete="off" spellcheck="false"><button type="button" data-donation-calendar aria-label="Deschide calendarul">▦</button><input type="date" data-donation-picker aria-label="Data ultimei donări" tabindex="-1"></span></label><label>vei putea dona la <input data-donation-centre aria-label="Centrul de donare" list="donation-centres" placeholder="Scrie orașul sau alege centrul" autocomplete="off"><datalist id="donation-centres">${D.centres.map(c=>`<option value="${window.fdbsText?fdbsText(c.name):c.name}"></option>`).join('')}</datalist></label><div class="next-donation-result">după <output aria-live="polite" data-donation-result>Alege sexul, data și centrul.</output></div></div><p class="next-donation-note">* Perioada minimă dintre două donări variază funcție de politica fiecărui centru, de la maximum 3 luni la minimul legal de 8 săptămâni.<br>Perioada minimă dintre două <a class="faq-inline-link" href="#faq-search" data-faq-search="plasmafereze">plasmafereze</a> este de 14 zile și dintre două <a class="faq-inline-link" href="#faq-search" data-faq-search="citafereze">citafereze</a> 28 de zile.</p>`}
 function initNextDonation(root){root.querySelectorAll('.next-donation').forEach(form=>{
  const date=form.querySelector('[data-donation-date]'),centre=form.querySelector('[data-donation-centre]'),sex=form.querySelector('[data-donation-sex]'),result=form.querySelector('output');
- const update=()=>{const selected=D.centres.find(c=>norm(c.name)===norm(centre.value));const calculated=date.value&&selected?nextDonationDate(donationInputDate(date.value),selected.name,sex.value):null;result.textContent=calculated?new Intl.DateTimeFormat(window.FDBS_LANG==='hu'?'hu-HU':window.FDBS_LANG==='en'?'en-GB':'ro-RO',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(calculated):'Alege sexul, data și centrul.'};
+ const update=()=>{const selected=D.centres.find(c=>norm(c.name)===norm(centre.value)||(window.fdbsText&&fdbsText(c.name)===centre.value.trim()));const calculated=date.value&&selected?nextDonationDate(donationInputDate(date.value),selected.name,sex.value):null;result.textContent=calculated?new Intl.DateTimeFormat(window.FDBS_LANG==='hu'?'hu-HU':window.FDBS_LANG==='en'?'en-GB':'ro-RO',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(calculated):'Alege sexul, data și centrul.'};
  const picker=form.querySelector('[data-donation-picker]');
  form.querySelector('[data-donation-calendar]').addEventListener('click',()=>{picker.value=donationInputDate(date.value);if(picker.showPicker)picker.showPicker();else{picker.focus();picker.click()}});
  picker.addEventListener('change',()=>{if(!picker.value)return;const [y,m,d]=picker.value.split('-');date.value=window.FDBS_LANG==='hu'?`${y}.${m}.${d}.`:`${d}/${m}/${y}`;update()});

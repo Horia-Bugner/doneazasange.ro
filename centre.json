@@ -73,7 +73,9 @@
       "hours": "07:30–12:00",
       "phoneNumbers": [],
       "email": null,
-      "notes": [],
+      "notes": [
+        "Perioada minimă între 2 donări de sânge este de 75 de zile pentru bărbați și 92 de zile pentru femei."
+      ],
       "scheduleDate": "2026-12-18",
       "scheduleDateLabel": "Program verificat la 18 decembrie 2026"
     },
@@ -449,7 +451,7 @@
       "email": null,
       "notes": [
         "CTS Gorj efectuează colecte mobile cu un minimum de 25-30 donatori anunțați.",
-        "Perioada minimă între 2 donări de sânge total este de 72 zile calendaristice.",
+        "Perioada minimă între 2 donări de sânge total este de 72 de zile calendaristice pentru bărbați și 92 de zile calendaristice pentru femei.",
         "Donatorii de peste 50 ani trebuie să prezinte: EKG + adeverință de la medicul de familie că nu sunt luați în evidență cu boli cronice.",
         "Program de sărbători: 8 ianuarie: închis."
       ],
@@ -486,7 +488,9 @@
       "hours": "L–J 08:00–13:00 · V 08:00–12:00",
       "phoneNumbers": [],
       "email": null,
-      "notes": [],
+      "notes": [
+        "Perioada minimă între 2 donări de sânge este de 73 de zile pentru bărbați și 92 de zile pentru femei."
+      ],
       "scheduleDate": "2026-12-18",
       "scheduleDateLabel": "Program verificat la 18 decembrie 2026"
     },
@@ -561,7 +565,8 @@
       ],
       "email": null,
       "notes": [
-        "Centrul realizează colecte mobile în perioada în care nu e o parte importantă a personalului în concediu de odihnă. Donatorii de peste 50 de ani trebuie să aducă o adeverință de la medicul de familie."
+        "Centrul realizează colecte mobile în perioada în care nu e o parte importantă a personalului în concediu de odihnă. Donatorii de peste 50 de ani trebuie să aducă o adeverință de la medicul de familie.",
+        "Perioada minimă între 2 donări de sânge este de 73 de zile pentru bărbați și 92 de zile pentru femei."
       ],
       "scheduleDate": "2026-12-18",
       "scheduleDateLabel": "Program verificat la 18 decembrie 2026"
@@ -616,6 +621,7 @@
       "notes": [
         "Donatorii care au împlinit 50 de ani trebuie să aducă o adeverință de la medicul de familie în care să apară și antecedentele personale patologice, precum și eventualele tratamente.",
         "Persoanele aflate la prima donare trebuie să nu fi împlinit 55 de ani.",
+        "Perioada minimă între 2 donări de sânge este de 74 de zile pentru bărbați și 92 de zile pentru femei.",
         "Program de sărbători: 24 și 31 decembrie: 07:00–10:30."
       ],
       "scheduleDate": "2026-12-18",

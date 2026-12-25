@@ -49,13 +49,16 @@ const FDBS_CENTRE_ADDRESSES = {
   'Spitalul Clinic de Urgență (Floreasca)':'Calea Floreasca nr. 8, Intrarea C, București'
 };
 
+/* O notă cu clasa „hero-note” apare sub titlul paginii orașului, deasupra programului de sărbători, nu în caseta centrului. */
 const FDBS_CENTRE_NOTES = {
-  'CTS Gorj': ["CTS Gorj efectuează colecte mobile cu un minimum de 25-30 donatori anunțați.","Perioada minimă între 2 donări de sânge total este de 72 zile calendaristice.","Donatorii de peste 50 ani trebuie să prezinte: EKG + adeverință de la medicul de familie că nu sunt luați în evidență cu boli cronice.",'<span class="holiday-schedule">Program de sărbători: 8 ianuarie: închis.</span>'],
+  'CTS Gorj': ["CTS Gorj efectuează colecte mobile cu un minimum de 25-30 donatori anunțați.",'<span class="centre-note hero-note">Perioada minimă între 2 donări de sânge total este de 72 de zile calendaristice pentru bărbați și 92 de zile calendaristice pentru femei.</span>',"Donatorii de peste 50 ani trebuie să prezinte: EKG + adeverință de la medicul de familie că nu sunt luați în evidență cu boli cronice.",'<span class="holiday-schedule">Program de sărbători: 8 ianuarie: închis.</span>'],
   'CTS Covasna': ['Centrul realizează colecte mobile la Târgu Secuiesc în ultima miercuri a fiecărei luni, cu excepția lunilor de vară, dar și la Întorsura Buzăului, Barcani și Covasna.', 'Perioada minimă între două donări de sânge este de 3 luni, iar donatorii cu vârsta peste 50 de ani trebuie să aducă o adeverință de la medicul de familie.'],
   'CTS Harghita': ['Perioada minimă dintre două donări de sânge este de 80 de zile. Bărbații pot dona de maximum 4 ori pe an, iar femeile de maximum 3.', 'Centrul face colecte mobile în Odorheiul Secuiesc, în clădirea policlinicii, în fiecare marți (8:00-12:00 sau ultimul donator) și în fiecare primă și a treia miercuri din lună în Gheorgheni (8:00 - 11:00), în vechea clădire a policlinicii.'],
   'CTS Arad': ['Donatorii de peste 50 de ani trebuie să aducă o adeverință de la medicul de familie înainte de prima donare.', 'Centrul organizează colecte mobile pentru minimum 20 de donatori înscriși.', 'Donatorii bărbați trebuie să aștepte minimum 75 de zile între donările de sânge întreg, iar femeile minimum 92 de zile.'],
   'CTS Alba': ['Donatorii trebuie să prezinte anual o adeverință de la medicul de familie privind starea de sănătate.', 'Perioada minimă între 2 donări de sânge este de 73 de zile pentru bărbați și 92 de zile pentru femei.'],
-  'CRTS Cluj': ['Centrul realizează colecte mobile în perioada în care nu e o parte importantă a personalului în concediu de odihnă. Donatorii de peste 50 de ani trebuie să aducă o adeverință de la medicul de familie.'],
+  'CRTS Cluj': ['Centrul realizează colecte mobile în perioada în care nu e o parte importantă a personalului în concediu de odihnă. Donatorii de peste 50 de ani trebuie să aducă o adeverință de la medicul de familie.', 'Perioada minimă între 2 donări de sânge este de 73 de zile pentru bărbați și 92 de zile pentru femei.'],
+  'CRTS Galați': ['Perioada minimă între 2 donări de sânge este de 73 de zile pentru bărbați și 92 de zile pentru femei.'],
+  'CTS Vâlcea': ['Perioada minimă între 2 donări de sânge este de 75 de zile pentru bărbați și 92 de zile pentru femei.'],
   'CTS Bihor': ['Donatorii cu vârsta peste 50 de ani trebuie să aducă anual o adeverință de la medicul de familie.', 'Donatorii de peste 60 de ani pot continua să doneze dacă donează minimum o dată la 6 luni.', 'Perioada minimă între 2 donări de sânge este de 70 de zile pentru bărbați și 90 de zile pentru femei.'],
   'CTS Mehedinți': ['Donatorii noi sunt invitați la centru înainte de ora 11. Donatorii de peste 50 de ani trebuie să aducă o adeverință de la medicul cardiolog.', "Donatoarele trebuie să aibă masa corporală între 55 și 100 de kg, iar donatorii între 60 și 110 kg."],
   'CRTS Timișoara': [
@@ -66,6 +69,7 @@ const FDBS_CENTRE_NOTES = {
   'CTS Brașov': [
     '<span class="centre-note">Donatorii care au împlinit 50 de ani trebuie să aducă o adeverință de la medicul de familie în care să apară și antecedentele personale patologice, precum și eventualele tratamente.</span>',
     '<span class="centre-note">Persoanele aflate la prima donare trebuie să nu fi împlinit 55 de ani.</span>',
+    '<span class="centre-note">Perioada minimă între 2 donări de sânge este de 74 de zile pentru bărbați și 92 de zile pentru femei.</span>',
     '<span class="holiday-schedule">Program de sărbători: 24 și 31 decembrie: 07:00–10:30.</span>'
   ],
   'CTS Mureș': [

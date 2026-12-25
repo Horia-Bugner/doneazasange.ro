@@ -303,9 +303,13 @@
       "hours": "07:30–13:00",
       "phoneNumbers": [],
       "email": null,
-      "notes": [],
-      "scheduleDate": "2026-12-18",
-      "scheduleDateLabel": "Program verificat la 18 decembrie 2026"
+      "notes": [
+        "Donatorii cu vârsta peste 50 de ani trebuie să aducă anual o adeverință de la medicul de familie.",
+        "Donatorii de peste 60 de ani pot continua să doneze dacă donează minimum o dată la 6 luni.",
+        "Perioada minimă între 2 donări de sânge este de 70 de zile pentru bărbați și 90 de zile pentru femei."
+      ],
+      "scheduleDate": "2026-12-21",
+      "scheduleDateLabel": "Program verificat la 21 decembrie 2026"
     },
     {
       "id": "cts-olt",

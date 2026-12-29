@@ -59,12 +59,17 @@ function holidayHead(file,html){
  const setTitle=t=>{html=html.replace(/<title>[\s\S]*?<\/title>/,()=>`<title>${escapeXml(t)}</title>`)},setDescription=d=>{html=html.replace(/(<meta name="description" content=")[^"]*(")/,(_,a,b)=>a+escapeXml(d)+b)};
  const city=file.match(/^centre\/([^/]+)\/index\.html$/)?.[1];
  if(city){const own=centres.filter(c=>slug(c.city)===city);if(!own.length)return html;const seo=context.window.FDBS_CITY_SEO(own);setTitle(seo.title);setDescription(seo.description)}
- if(file==='centre/index.html'){const open=centres.filter(holidayHours);setDescription('Harta centrelor de transfuzie și a punctelor de colectă din România.'+(open.length?` Program de sărbători pentru Crăciun ${season.year} și Anul Nou ${season.year+1}: ${open.map(c=>c.city).join(', ')}.`:''))}
+ if(file==='centre/index.html'){const open=centres.filter(context.window.FDBS_DATA.holidayChange);setDescription('Harta centrelor de transfuzie și a punctelor de colectă din România.'+(open.length?` Program de sărbători pentru Crăciun ${season.year} și Anul Nou ${season.year+1}: ${[...new Set(open.map(c=>c.city))].join(', ')}.`:''))}
  return html;
 }
-function holidaySpecs(c){const text=holidayHours(centres.find(x=>x.name===c.name)),open=text.match(/^(24 și )?31 decembrie: (\d{2}:\d{2})–(\d{2}:\d{2})$/),closed=text.match(/^(\d{1,2}) ianuarie: închis$/);if(!text)return [];assert(open||closed,`Holiday hours not understood for ${c.name}: ${text}`);
- const y=season.year,spec=(date,opens='00:00',closes='00:00')=>({'@type':'OpeningHoursSpecification',validFrom:date,validThrough:date,opens,closes}),january=['01','02','06','07',...(closed?[closed[1].padStart(2,'0')]:[])];
- return [...(open?.[1]?[spec(`${y}-12-24`,open[2],open[3])]:[]),spec(`${y}-12-25`),spec(`${y}-12-26`),...(open?[spec(`${y}-12-31`,open[2],open[3])]:[]),...january.map(d=>spec(`${y+1}-01-${d}`))]}
+function holidaySpecs(c){const text=holidayHours(centres.find(x=>x.name===c.name));if(!text)return [];
+ const y=season.year,spec=(date,opens='00:00',closes='00:00')=>({'@type':'OpeningHoursSpecification',validFrom:date,validThrough:date,opens,closes}),specs=[[`${y}-12-25`],[`${y}-12-26`],...['01','02','06','07'].map(d=>[`${y+1}-01-${d}`])];
+ // „Program normal”, „deschis” și restricțiile fără orar nu schimbă orele obișnuite.
+ for(const part of text.split('; ')){const open=part.match(/^(24 și )?31 decembrie: (\d{2}:\d{2})–(\d{2}:\d{2})$/),closed=part.match(/^(\d{1,2}) ianuarie: închis$/);
+  if(open)specs.push(...(open[1]?[[`${y}-12-24`,open[2],open[3]]]:[]),[`${y}-12-31`,open[2],open[3]]);
+  else if(closed)specs.push([`${y+1}-01-${closed[1].padStart(2,'0')}`]);
+  else assert(/: (program normal|deschis|doar .+)$/.test(part),`Holiday hours not understood for ${c.name}: ${part}`)}
+ return [...new Map(specs.map(s=>[s[0],s])).values()].sort((a,b)=>a[0].localeCompare(b[0])).map(s=>spec(...s))}
 const files=pageFiles().sort();const pages=files.map(file=>{const html=holidayHead(file,read(file)),canonical=html.match(/<link rel="canonical" href="([^\"]+)"/);assert(canonical,`No canonical: ${file}`);const url=canonical[1];assert(url.startsWith(origin+'/'));return {file,html,url,title:plain(html.match(/<title>([\s\S]*?)<\/title>/)[1]),description:plain(html.match(/<meta name="description" content="([^\"]*)"/)?.[1]||'')};});
 assert.equal(new Set(pages.map(p=>p.url)).size,pages.length);
 const urls=new Set(pages.map(p=>p.url));entries.forEach(c=>assert(urls.has(c.url),`Missing route ${c.url}`));

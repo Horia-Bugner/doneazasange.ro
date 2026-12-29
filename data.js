@@ -54,16 +54,17 @@ const FDBS_CENTRE_NOTES = {
   'CTS Covasna': ['Centrul realizează colecte mobile la Târgu Secuiesc în ultima miercuri a fiecărei luni, cu excepția lunilor de vară, dar și la Întorsura Buzăului, Barcani și Covasna.', 'Perioada minimă între două donări de sânge este de 3 luni, iar donatorii cu vârsta peste 50 de ani trebuie să aducă o adeverință de la medicul de familie.'],
   'CTS Harghita': ['Perioada minimă dintre două donări de sânge este de 80 de zile. Bărbații pot dona de maximum 4 ori pe an, iar femeile de maximum 3.', 'Centrul face colecte mobile în Odorheiul Secuiesc, în clădirea policlinicii, în fiecare marți (8:00-12:00 sau ultimul donator) și în fiecare primă și a treia miercuri din lună în Gheorgheni (8:00 - 11:00), în vechea clădire a policlinicii.'],
   'CTS Arad': ['Donatorii de peste 50 de ani trebuie să aducă o adeverință de la medicul de familie înainte de prima donare.', 'Centrul organizează colecte mobile pentru minimum 20 de donatori înscriși.', 'Donatorii bărbați trebuie să aștepte minimum 75 de zile între donările de sânge întreg, iar femeile minimum 92 de zile.'],
-  'CTS Alba': ['Donatorii trebuie să prezinte anual o adeverință de la medicul de familie privind starea de sănătate.', 'Perioada minimă între 2 donări de sânge este de 73 de zile pentru bărbați și 92 de zile pentru femei.'],
+  'CTS Alba': ['Donatorii trebuie să prezinte anual o adeverință de la medicul de familie privind starea de sănătate.', 'Perioada minimă între 2 donări de sânge este de 73 de zile pentru bărbați și 92 de zile pentru femei.', '<span class="holiday-schedule">Program de sărbători: 31 decembrie, 4, 5 și 8 ianuarie: deschis.</span>'],
   'CRTS Cluj': ['Centrul realizează colecte mobile în perioada în care nu e o parte importantă a personalului în concediu de odihnă. Donatorii de peste 50 de ani trebuie să aducă o adeverință de la medicul de familie.', 'Perioada minimă între 2 donări de sânge este de 73 de zile pentru bărbați și 92 de zile pentru femei.'],
   'CRTS Galați': ['Perioada minimă între 2 donări de sânge este de 73 de zile pentru bărbați și 92 de zile pentru femei.'],
   'CTS Vâlcea': ['Perioada minimă între 2 donări de sânge este de 75 de zile pentru bărbați și 92 de zile pentru femei.'],
-  'CTS Bihor': ['Donatorii cu vârsta peste 50 de ani trebuie să aducă anual o adeverință de la medicul de familie.', 'Donatorii de peste 60 de ani pot continua să doneze dacă donează minimum o dată la 6 luni.', 'Perioada minimă între 2 donări de sânge este de 70 de zile pentru bărbați și 90 de zile pentru femei.'],
+  'CTS Bihor': ['Donatorii cu vârsta peste 50 de ani trebuie să aducă anual o adeverință de la medicul de familie.', 'Donatorii de peste 60 de ani pot continua să doneze dacă donează minimum o dată la 6 luni.', 'Perioada minimă între 2 donări de sânge este de 70 de zile pentru bărbați și 90 de zile pentru femei.', '<span class="holiday-schedule">Program de sărbători: 8 ianuarie: închis.</span>'],
   'CTS Mehedinți': ['Donatorii noi sunt invitați la centru înainte de ora 11. Donatorii de peste 50 de ani trebuie să aducă o adeverință de la medicul cardiolog.', "Donatoarele trebuie să aibă masa corporală între 55 și 100 de kg, iar donatorii între 60 și 110 kg."],
   'CRTS Timișoara': [
     'CRTS Timișoara recomandă 73 de zile între donări pentru bărbați și 92 de zile pentru femei, dar acceptă și minimul prevăzut de lege, de 56 de zile (8 săptămâni).',
     'Persoanele de peste 50 de ani aflate la prima donare trebuie să aducă o adeverință de la medicul de familie care să ateste că nu suferă de o afecțiune cronică.',
-    'Se pot face colecte mobile pentru minimum 45 de donatori: Dr. Cojan — <button class="phone-reveal" type="button" data-phone-reveal aria-expanded="false" aria-controls="timisoara-mobile-phone">Arată numărul</button><span class="phone-value" id="timisoara-mobile-phone" hidden><a href="tel:+40721502238">0721.502.238</a></span>'
+    'Se pot face colecte mobile pentru minimum 45 de donatori: Dr. Cojan — <button class="phone-reveal" type="button" data-phone-reveal aria-expanded="false" aria-controls="timisoara-mobile-phone">Arată numărul</button><span class="phone-value" id="timisoara-mobile-phone" hidden><a href="tel:+40721502238">0721.502.238</a></span>',
+    '<span class="holiday-schedule">Program de sărbători: 31 decembrie: 07:30–13:00.</span>'
   ],
   'CTS Brașov': [
     '<span class="centre-note">Donatorii care au împlinit 50 de ani trebuie să aducă o adeverință de la medicul de familie în care să apară și antecedentele personale patologice, precum și eventualele tratamente.</span>',
@@ -78,7 +79,8 @@ const FDBS_CENTRE_NOTES = {
     '<span class="holiday-schedule">Program de sărbători: 24 și 31 decembrie: 07:30–11:30.</span>'
   ],
   'CTS Sibiu': [
-    'Număr de contact: 0369.437.127<br>Centrul face și colecte mobile, pentru minimum 50 de donatori înscriși.'
+    'Număr de contact: 0369.437.127<br>Centrul face și colecte mobile, pentru minimum 50 de donatori înscriși.',
+    '<span class="holiday-schedule">Program de sărbători: 31 decembrie, 4, 5 și 8 ianuarie: program normal.</span>'
   ],
   'CRTS Constanța': [
     'CRTS Constanța recomandă 75 de zile între donări pentru bărbați și 92 de zile pentru femei, dar acceptă și minimul prevăzut de lege, de 56 de zile (8 săptămâni).',
@@ -89,7 +91,20 @@ const FDBS_CENTRE_NOTES = {
   'CTS Hunedoara': [
     'Centrul primește și donatori programați și neprogramați, având prioritate cei dintâi.',
     'Donatorii de peste 50 de ani aflați la prima donare trebuie să aducă o scrisoare medicală de la medicul cardiolog.'
-  ]
+  ],
+  'CTS Sălaj': ['<span class="holiday-schedule">Program de sărbători: 31 decembrie: 07:30–10:00.</span>'],
+  'CTS Vaslui': ['<span class="holiday-schedule">Program de sărbători: 31 decembrie: 07:30–10:00.</span>'],
+  'CTS Teleorman': ['<span class="holiday-schedule">Program de sărbători: 31 decembrie: 07:30–11:00.</span>'],
+  'CTS Maramureș': ['<span class="holiday-schedule">Program de sărbători: 31 decembrie: 07:30–12:00; 8 ianuarie: deschis.</span>'],
+  'CTS Argeș': ['<span class="holiday-schedule">Program de sărbători: 31 decembrie: doar un număr limitat de donatori fidelizați, fără donatori noi.</span>'],
+  'Spitalul Universitar': ['<span class="holiday-schedule">Program de sărbători: 31 decembrie, 4 și 5 ianuarie: program normal; 8 ianuarie: închis.</span>'],
+  'Spitalul Clinic „Prof. Dr. D. Gerota”': ['<span class="holiday-schedule">Program de sărbători: 31 decembrie, 4 și 5 ianuarie: program normal; 8 ianuarie: închis.</span>'],
+  'Spitalul Clinic de Urgență (Floreasca)': ['<span class="holiday-schedule">Program de sărbători: 31 decembrie, 4 și 5 ianuarie: program normal; 8 ianuarie: închis.</span>'],
+  'CTS București': ['<span class="holiday-schedule">Program de sărbători: 31 decembrie, 4, 5 și 8 ianuarie: program normal.</span>'],
+  'CTS Satu Mare': ['<span class="holiday-schedule">Program de sărbători: 31 decembrie, 4, 5 și 8 ianuarie: program normal.</span>'],
+  'CTS Giurgiu': ['<span class="holiday-schedule">Program de sărbători: 31 decembrie, 4, 5 și 8 ianuarie: deschis.</span>'],
+  'CTS Prahova': ['<span class="holiday-schedule">Program de sărbători: 1 ianuarie: închis.</span>'],
+  'CTS Suceava': ['<span class="holiday-schedule">Program de sărbători: 1 ianuarie: închis.</span>']
 };
 
 /* Sezonul programului de sărbători. După data „until”, notele .holiday-schedule, secțiunea de pe /centre/ și titlurile dispar automat.
@@ -205,6 +220,9 @@ window.FDBS_DATA = {
     ['1996–2000','Începuturile FDBS','Primele inițiative pentru promovarea donării benevole.'],['2001–2004','O comunitate în creștere','Informare și mobilizare în jurul donării regulate.'],['2005–2009','Campanii și parteneriate','FDBS ajunge la mai mulți donatori și comunități.'],['2010–2014','Proiecte naționale','Experiența donatorului intră tot mai mult în centrul activității.'],['2015–2019','Instrumente noi','Inițiative digitale și comunități active de donatori.'],['2020–prezent','Donorium și criterii actualizate','Peste 240.000 de utilizatori Donorium și demersuri pentru criterii bazate pe dovezi.']
   ]
 };
+
+/* Centrele din caseta de pe /centre/: cele cu orar schimbat sau închise într-o zi lucrătoare. „Program normal”, „deschis” și 1 ianuarie apar doar pe pagina centrului. */
+window.FDBS_DATA.holidayChange = c => (c.notes || []).some(n => n.includes('holiday-schedule') && /decembrie: (\d|doar)|(?<!\d)8 ianuarie: închis/.test(n));
 
 /* Titlul din căutări și descrierea pentru paginile orașelor. Folosite de app.js și de generate-seo.cjs. */
 window.FDBS_CITY_SEO = function (centres) {

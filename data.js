@@ -83,7 +83,8 @@ const FDBS_CENTRE_NOTES = {
   'CRTS Constanța': [
     'CRTS Constanța recomandă 75 de zile între donări pentru bărbați și 92 de zile pentru femei, dar acceptă și minimul prevăzut de lege, de 56 de zile (8 săptămâni).',
     'Se donează cu programare în Donorium, fără programare sau cu programare telefonică la numărul 0774665815, între 12:30 și 14:30, de luni până vineri.',
-    'Centrul organizează colecte mobile pentru minimum 40 de donatori. Detalii la <a href="tel:0241616035">0241616035</a> sau prin e-mail la <a href="mailto:crts_constanta@yahoo.com">crts_constanta@yahoo.com</a>.'
+    'Centrul organizează colecte mobile pentru minimum 40 de donatori. Detalii la <a href="tel:0241616035">0241616035</a> sau prin e-mail la <a href="mailto:crts_constanta@yahoo.com">crts_constanta@yahoo.com</a>.',
+    '<span class="holiday-schedule">Program de sărbători: 31 decembrie: 07:30–12:00.</span>'
   ],
   'CTS Hunedoara': [
     'Centrul primește și donatori programați și neprogramați, având prioritate cei dintâi.',

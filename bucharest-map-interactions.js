@@ -9,11 +9,12 @@
     currentMap?.remove();
     currentMap=null;
     container.innerHTML='';
+    const isDesktop=window.matchMedia('(min-width:1081px)').matches;
     currentMap=new maplibregl.Map({
       container,
       style:'https://tiles.openfreemap.org/styles/bright',
-      center:[26.095,44.442],
-      zoom:11.55,
+      center:isDesktop?[26.1024,44.4414]:[26.095,44.442],
+      zoom:isDesktop?12.55:11.55,
       minZoom:10,
       maxZoom:17,
       pitch:0,

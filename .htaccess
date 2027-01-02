@@ -1,0 +1,35 @@
+# Redirects for addresses from the old doneazasange.ro website.
+# Google Search Console still finds these through old links on other sites
+# and Facebook posts. Each one is sent (301, permanent) to the matching page
+# of the current site. Query strings such as ?fbclid=... are dropped.
+#
+# If the server already has a .htaccess file, merge this block into it
+# instead of replacing it.
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# Where can I donate -> donation centres
+RewriteRule ^centre_transfuzie\.html$ https://doneazasange.ro/centre/? [R=301,L,NC]
+RewriteRule ^unde-pot-dona(-sange)?/?$ https://doneazasange.ro/centre/? [R=301,L,NC]
+
+# Donate / for donors -> how to donate
+RewriteRule ^doneaza/?$ https://doneazasange.ro/cum-donez/? [R=301,L,NC]
+RewriteRule ^pentru-donatori/?$ https://doneazasange.ro/cum-donez/? [R=301,L,NC]
+
+# Donor guide (page and old PDF)
+RewriteRule ^ghid_donator/?$ https://doneazasange.ro/ghidul-donatorului/? [R=301,L,NC]
+RewriteRule ^ghid_donator\.pdf$ https://doneazasange.ro/assets/documente/ghidul-donatorului-de-sange.pdf? [R=301,L,NC]
+
+# Get involved
+RewriteRule ^implicate/?$ https://doneazasange.ro/implica-te/? [R=301,L,NC]
+
+# Who needs blood -> homepage
+RewriteRule ^cine_are_nevoie\.html$ https://doneazasange.ro/? [R=301,L,NC]
+
+# Contact
+RewriteRule ^contact\.html$ https://doneazasange.ro/contact/? [R=301,L,NC]
+
+# Broken links with "undefined/" in front, e.g. /undefined/contact/
+RewriteRule ^undefined/(.*)$ https://doneazasange.ro/$1 [R=301,L,NC]
+</IfModule>
